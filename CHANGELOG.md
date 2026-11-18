@@ -6,6 +6,16 @@ What has changed in HELM’s guidance and resources, why it matters for your tea
 
 Browse [the latest updates](https://helmframework.com/updates) or [subscribe to published updates via RSS](https://helmframework.com/updates/rss.xml).
 
+## 2026-11-18 — Help applying HELM
+
+[Help applying HELM](https://helmframework.com/updates#applying-helm-support) · Published 2026-11-18.
+
+Find optional AI transformation support at Leapward, where HELM’s creator Firas Kafri leads product, engineering, and operating-model design.
+
+### Choose the support you need
+
+- HELM’s guides remain available to use independently under the existing license. The homepage now links to Leapward for organizations looking for hands-on AI transformation support, and the footer explains its connection to HELM’s creator. [Help applying HELM](https://helmframework.com/#applying-helm) · [Read the licensing terms](https://helmframework.com/licensing)
+
 ## 2026-10-22 — Clearer shared links and readable guidance
 
 [Clearer shared links and readable guidance](https://helmframework.com/updates#clearer-shared-links) · Published 2026-10-22.

@@ -1,5 +1,29 @@
 [
   {
+    "id": "applying-helm-support",
+    "kind": "update",
+    "version": "1.0.1",
+    "status": "published",
+    "date": "2026-11-18",
+    "updatedAt": "2026-11-18",
+    "title": "Help applying HELM",
+    "summary": "Find optional AI transformation support at Leapward, where HELM’s creator Firas Kafri leads product, engineering, and operating-model design.",
+    "sections": [
+      {
+        "heading": "Choose the support you need",
+        "items": [
+          {
+            "text": "HELM’s guides remain available to use independently under the existing license. The homepage now links to Leapward for organizations looking for hands-on AI transformation support, and the footer explains its connection to HELM’s creator.",
+            "links": [
+              { "label": "Help applying HELM", "href": "/#applying-helm" },
+              { "label": "Read the licensing terms", "href": "/licensing" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "updated-design-preview",
     "kind": "update",
     "version": "1.0.1",

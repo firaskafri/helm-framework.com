@@ -3,6 +3,9 @@ import {
   SITE_FULL_NAME,
   SITE_AUTHOR,
   SITE_AUTHOR_URL,
+  SITE_AUTHOR_ID,
+  SITE_AUTHOR_LINKEDIN_URL,
+  LEAPWARD,
   SITE_DESCRIPTION,
 } from '../data/site';
 import { SOCIAL_IMAGE_PATH } from '../data/social';
@@ -48,6 +51,36 @@ export interface WebPageOptions {
   dateModified?: Date;
 }
 
+function authorJsonLd(): Record<string, unknown> {
+  return {
+    '@type': 'Person',
+    '@id': SITE_AUTHOR_ID,
+    name: SITE_AUTHOR,
+    url: SITE_AUTHOR_URL,
+    sameAs: [SITE_AUTHOR_LINKEDIN_URL],
+    worksFor: {
+      '@type': 'Organization',
+      '@id': LEAPWARD.id,
+      name: LEAPWARD.name,
+      url: LEAPWARD.url,
+    },
+  };
+}
+
+export function buildFrameworkJsonLd(homeUrl: string): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    '@id': `${homeUrl}#framework`,
+    name: `${SITE_NAME} — ${SITE_FULL_NAME}`,
+    url: homeUrl,
+    description: SITE_DESCRIPTION,
+    creator: authorJsonLd(),
+    license: CONTENT_LICENSE_URL,
+    inLanguage: 'en',
+  };
+}
+
 export function buildWebsiteJsonLd(homeUrl: string): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
@@ -58,12 +91,8 @@ export function buildWebsiteJsonLd(homeUrl: string): Record<string, unknown> {
     url: homeUrl,
     description: SITE_DESCRIPTION,
     inLanguage: 'en',
-    author: {
-      '@type': 'Person',
-      '@id': `${homeUrl}#author`,
-      name: SITE_AUTHOR,
-      url: SITE_AUTHOR_URL,
-    },
+    author: authorJsonLd(),
+    about: { '@id': `${homeUrl}#framework` },
   };
 }
 
@@ -87,7 +116,7 @@ export function buildWebPageJsonLd({
     url,
     inLanguage: 'en',
     isPartOf: { '@id': `${homeUrl}#website` },
-    author: { '@id': `${homeUrl}#author` },
+    author: { '@id': SITE_AUTHOR_ID },
     image: new URL(SOCIAL_IMAGE_PATH, homeUrl).href,
     license: CONTENT_LICENSE_URL,
     ...(version && { version }),

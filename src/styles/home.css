@@ -466,6 +466,18 @@ details[open] .expand {
   font: 17px var(--sans);
   color: #92877d;
 }
+.implementation-support {
+  border-top: 1px solid var(--line);
+  padding-block: 40px;
+}
+.implementation-support h2 {
+  margin-bottom: 16px;
+}
+.implementation-support p {
+  max-width: 680px;
+  margin-bottom: 16px;
+  color: var(--muted);
+}
 .updates {
   padding-block: 65px 70px;
 }

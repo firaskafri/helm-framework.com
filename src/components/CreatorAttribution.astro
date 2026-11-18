@@ -1,0 +1,27 @@
+---
+import { LEAPWARD, SITE_AUTHOR, SITE_AUTHOR_URL } from '../data/site';
+---
+
+<p class="creator-attribution">
+  Created by <a href={SITE_AUTHOR_URL}>{SITE_AUTHOR}</a>
+  <span aria-hidden="true"> · </span>
+  AI transformation work at{' '}
+  <a href={LEAPWARD.url}>
+    {LEAPWARD.name}
+    <span aria-hidden="true"> ↗</span>
+  </a>
+</p>
+
+<style>
+  .creator-attribution {
+    margin: 16px 0 0;
+    color: var(--color-muted);
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+  a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

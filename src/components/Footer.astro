@@ -9,6 +9,7 @@ import {
 import { FRAMEWORK_VERSION, FRAMEWORK_RELEASE_STATE } from '../data/framework';
 import { statusLabel } from '../lib/updates';
 import HelmMark from './HelmMark.astro';
+import CreatorAttribution from './CreatorAttribution.astro';
 ---
 
 <footer class="site-footer">
@@ -41,6 +42,7 @@ import HelmMark from './HelmMark.astro';
       </nav>
     </div>
   </div>
+  <CreatorAttribution />
   <div class="footer-bottom">
     <a href="/changelog">
       HELM {FRAMEWORK_VERSION}

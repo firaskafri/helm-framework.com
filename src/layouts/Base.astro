@@ -5,6 +5,7 @@ import type { PublicationStatus } from '../data/framework';
 import {
   serializeJsonLd,
   buildWebsiteJsonLd,
+  buildFrameworkJsonLd,
   buildWebPageJsonLd,
 } from '../lib/jsonLd';
 import { resolveSiteOrigin, resolveOgImage } from '../lib/resolveSiteOrigin';
@@ -75,6 +76,7 @@ const ldJsonBlocks = noindex
   ? []
   : [
       buildWebsiteJsonLd(homeUrl),
+      buildFrameworkJsonLd(homeUrl),
       ...(!hasWebPage
         ? [
             buildWebPageJsonLd({
