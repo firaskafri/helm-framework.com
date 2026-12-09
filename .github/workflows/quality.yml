@@ -83,13 +83,19 @@ jobs:
               assert struct.unpack('>II', image[16:24]) == (1200, 630)
           with urlopen(origin + '/llms.txt') as response:
               assert response.headers.get_content_type() == 'text/plain'
-              assert 'https://helmframework.com/practitioners/index.md' in response.read().decode()
-          with urlopen(origin + '/practitioners/index.md') as response:
-              assert response.headers.get_content_type() == 'text/markdown'
-              assert response.headers.get_content_charset() == 'utf-8'
-              text = response.read().decode()
-              assert 'Source: https://helmframework.com/practitioners' in text
-              assert 'Decentralized Handoff' in text
+              index = response.read().decode()
+          for guide, expected in (
+              ('practitioners', 'drafting a customer proposal'),
+              ('software-technology', '#### Decentralized Handoff'),
+          ):
+              source = f'https://helmframework.com/{guide}'
+              assert f'{source}/index.md' in index, f'{guide} missing from llms.txt'
+              with urlopen(f'{origin}/{guide}/index.md') as response:
+                  assert response.headers.get_content_type() == 'text/markdown', guide
+                  assert response.headers.get_content_charset() == 'utf-8', guide
+                  text = response.read().decode()
+                  assert f'Source: {source}' in text, f'Wrong Markdown source for {guide}'
+                  assert expected in text, f'{guide} Markdown missing {expected!r}'
           PY
       - if: always()
         run: docker logs helm-check
