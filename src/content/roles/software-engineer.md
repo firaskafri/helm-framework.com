@@ -7,7 +7,7 @@ order: 1
 publicationStatus: 'published'
 frameworkVersion: '1.0.1'
 createdAt: '2026-04-01'
-lastModified: '2026-09-17'
+lastModified: '2026-12-09'
 evidenceReferences: []
 category: 'engineering'
 evolved_from: ['Frontend Engineer', 'Backend Engineer', 'Full-Stack Engineer']
@@ -60,7 +60,7 @@ day_in_life: |
 
   For the next task, you agree the scope and expected behavior with product and design. You give the agent that context, review its result and share an example of the requirement that was previously misunderstood.
 helm_connection: |
-  Use [Plan-Execute-Verify-Ship-Learn](/practitioners#the-plan-execute-verify-ship-learn-cycle) to organize the task and the [Task Classification Matrix](/practitioners#task-classification-matrix) to discuss its scope and risk. [Principle 3](/foundation#principle-3-agents-execute-humans-are-accountable) keeps the responsibility clear: people decide what to accept and release.
+  Use [Plan-Execute-Verify-Ship-Learn](/software-technology#the-plan-execute-verify-ship-learn-cycle) to organize the task and the [Task Classification Matrix](/software-technology#task-classification-matrix) to discuss its scope and risk. [Principle 3](/foundation#principle-3-agents-execute-humans-are-accountable) keeps the responsibility clear: people decide what to accept and release.
 ---
 
 <span id="the-shift"></span>

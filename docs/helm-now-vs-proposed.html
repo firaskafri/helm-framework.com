@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HELM review: current guidance and proposed changes</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font:
+          100%/1.55 system-ui,
+          sans-serif;
+        color: #202e2a;
+        background: #faf9f6;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0 auto;
+        max-width: 70rem;
+        padding: 2.5rem clamp(1rem, 4vw, 3.5rem);
+      }
+      h1,
+      h2 {
+        font-family: Georgia, serif;
+        line-height: 1.15;
+        font-weight: 500;
+        text-wrap: balance;
+      }
+      h1 {
+        margin: 0.5rem 0;
+        font-size: clamp(2.4rem, 6vw, 4.2rem);
+      }
+      h2 {
+        margin: 0.3rem 0 1rem;
+        font-size: clamp(1.6rem, 3vw, 2.1rem);
+      }
+      h3 {
+        margin: 0 0 0.75rem;
+        font-size: 1.1rem;
+      }
+      p {
+        margin: 0.65rem 0;
+      }
+      a {
+        color: #215847;
+        text-underline-offset: 0.2em;
+      }
+      a:focus-visible {
+        outline: 3px solid #7d451f;
+        outline-offset: 3px;
+      }
+      .label {
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #515d56;
+      }
+      .intro {
+        max-width: 62ch;
+        font-size: 1.1rem;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem 1.25rem;
+        margin-top: 1.25rem;
+      }
+      main > section,
+      footer {
+        border-top: 1px solid #b7c3bc;
+        padding-top: 1.4rem;
+        margin-top: 2.25rem;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+      .panel {
+        padding: 1.15rem 1.35rem;
+        border: 1px solid #cdd2cb;
+        border-radius: 0.45rem;
+        background: #fff;
+      }
+      .proposed {
+        border-top: 3px solid #35634d;
+        background: #f0f5ef;
+      }
+      .panel > :last-child {
+        margin-bottom: 0;
+      }
+      blockquote {
+        margin: 0.75rem 0;
+        padding-left: 0.9rem;
+        border-left: 3px solid #9aa99d;
+      }
+      ol {
+        padding-left: 1.4rem;
+        margin: 0.6rem 0;
+      }
+      li + li {
+        margin-top: 0.35rem;
+      }
+      dl {
+        margin: 0;
+      }
+      dt {
+        font-weight: 650;
+      }
+      dd {
+        margin: 0 0 0.5rem;
+      }
+      .source {
+        font-size: 0.92rem;
+      }
+      @media (max-width: 44rem) {
+        body {
+          padding-top: 1.5rem;
+        }
+        .pair {
+          grid-template-columns: 1fr;
+          gap: 0.5rem;
+        }
+      }
+      @media print {
+        :root {
+          color: #000;
+          background: #fff;
+          font-size: 10pt;
+        }
+        body {
+          max-width: none;
+          padding: 0;
+        }
+        nav {
+          display: none;
+        }
+        main > section,
+        footer {
+          break-inside: avoid;
+        }
+        .pair {
+          grid-template-columns: 1fr 1fr;
+        }
+        .panel {
+          background: #fff;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p class="label">HELM · Editorial review · 9 December 2026</p>
+      <h1>Now vs. proposed</h1>
+      <p class="intro">
+        Can a team use HELM to decide what an agent may do on its next task?
+        This comparison records the guidance before the changes and the examples
+        proposed for it. The three guide changes have been applied locally. The
+        reader trial has not been run.
+      </p>
+      <nav aria-label="Jump to a comparison">
+        <a href="#first-task">First task</a>
+        <a href="#release">Release decision</a>
+        <a href="#autonomy">Agent autonomy</a>
+        <a href="#trial">Reader trial</a>
+      </nav>
+    </header>
+    <main>
+      <section id="first-task" aria-labelledby="first-task-title">
+        <p class="label">01 · Practitioner Guide</p>
+        <h2 id="first-task-title">Start with one piece of work</h2>
+        <div class="pair">
+          <div class="panel">
+            <h3>Now</h3>
+            <blockquote>
+              “For day-to-day agent-assisted work, start with the operating
+              loop.”
+            </blockquote>
+            <p>
+              The link takes you there, but reading down the page takes you
+              through agent architecture and the guardrail checklist first. The
+              homepage’s customer proposal example sits in a closed panel
+              beneath the guide links.
+            </p>
+          </div>
+          <div class="panel proposed">
+            <h3>Proposed</h3>
+            <p>
+              Open with the operating loop. Show the proposal without a click,
+              and leave architecture later for people designing workflows.
+            </p>
+            <p><strong>Illustrative opening: a customer proposal</strong></p>
+            <ol>
+              <li>
+                <strong>Plan:</strong> The sales lead sets the brief and
+                supplies approved prices and dates.
+              </li>
+              <li>
+                <strong>Execute:</strong> The agent drafts but cannot send. If a
+                price is missing, the draft goes back to the lead.
+              </li>
+              <li>
+                <strong>Verify:</strong> Sales checks prices; delivery checks
+                dates and commitments.
+              </li>
+              <li>
+                <strong>Ship:</strong> The sales lead decides whether to send
+                the checked proposal.
+              </li>
+              <li>
+                <strong>Learn:</strong> If a reviewer had to correct a price,
+                check the source before reusing the brief.
+              </li>
+            </ol>
+            <p>
+              <strong>Your task:</strong> What may the agent do? When must it
+              stop? Who checks the result, and who can use or send it?
+            </p>
+          </div>
+        </div>
+        <p class="source">
+          Compare:
+          <a href="https://helmframework.com/practitioners"
+            >Practitioner Guide opening</a
+          >
+          ·
+          <a href="https://helmframework.com/#work"
+            >Homepage proposal example</a
+          >
+        </p>
+      </section>
+      <section id="release" aria-labelledby="release-title">
+        <p class="label">02 · Leadership Guide</p>
+        <h2 id="release-title">Show who can say yes to a release</h2>
+        <div class="pair">
+          <div class="panel">
+            <h3>Now</h3>
+            <p>
+              The guide asks teams to name one accountable owner. Its release
+              row gives them these starting points:
+            </p>
+            <dl>
+              <dt>Roles to involve</dt>
+              <dd>Product Manager + AI Architect</dd>
+              <dt>Further input</dt>
+              <dd>Reliability Eng</dd>
+              <dt>What to consider</dt>
+              <dd>Human judgment on production readiness</dd>
+            </dl>
+            <p>
+              The team is asked to resolve the choice, but doesn’t see a
+              completed example.
+            </p>
+          </div>
+          <div class="panel proposed">
+            <h3>Proposed</h3>
+            <p><strong>Illustrative release decision for one team:</strong></p>
+            <dl>
+              <dt>Who decides?</dt>
+              <dd>The product manager decides whether to release.</dd>
+              <dt>Who advises?</dt>
+              <dd>The AI architect explains the technical risks.</dd>
+              <dt>Whose approval is required?</dt>
+              <dd>
+                The reliability lead must confirm that the team can recover if
+                the release fails.
+              </dd>
+              <dt>What if approval is withheld?</dt>
+              <dd>
+                The release waits. Approval allows the product manager to
+                proceed; it does not oblige them to release.
+              </dd>
+            </dl>
+            <p>
+              Use your own roles. Name one decision owner and say which
+              approvals that person needs.
+            </p>
+          </div>
+        </div>
+        <p class="source">
+          Compare:
+          <a href="https://helmframework.com/leadership#decision-rights-matrix"
+            >Decision Rights Matrix</a
+          >
+        </p>
+      </section>
+      <section id="autonomy" aria-labelledby="autonomy-title">
+        <p class="label">03 · Maturity Model</p>
+        <h2 id="autonomy-title">Show when to keep a simple workflow</h2>
+        <div class="pair">
+          <div class="panel">
+            <h3>Now</h3>
+            <blockquote>
+              “They do not establish a team’s performance or require every team
+              to move to a higher number.”
+            </blockquote>
+            <p>
+              The five levels still run from Assisted to Orchestrated. A reader
+              can see how autonomy increases, but may need help deciding when
+              the current level is enough.
+            </p>
+          </div>
+          <div class="panel proposed">
+            <h3>Proposed</h3>
+            <p>
+              <strong
+                >Illustrative choice: keep proposal drafting separate from
+                sending.</strong
+              >
+              Compare a few similar proposals prepared with and without an
+              agent. Check for incorrect prices or promises, and count time
+              spent drafting, checking and correcting each one.
+            </p>
+            <p>
+              If the checked proposals are as accurate and take less total time,
+              keep draft-only access. That result supports drafting; it tells
+              you nothing about whether it is safe to send without approval. If
+              checking takes longer than drafting by hand, change the brief or
+              stop using the agent for this task.
+            </p>
+          </div>
+        </div>
+        <p class="source">
+          Compare:
+          <a href="https://helmframework.com/practitioners#maturity-model"
+            >Practitioner Maturity Model</a
+          >
+        </p>
+      </section>
+      <section id="trial" aria-labelledby="trial-title">
+        <p class="label">Next step · Suggested trial, not yet run</p>
+        <h2 id="trial-title">Try the opening before writing a playbook</h2>
+        <div class="pair">
+          <div class="panel">
+            <h3>Now</h3>
+            <p>
+              The roadmap leaves a short playbook optional. The current review
+              shows what the guides say; it does not show whether a practitioner
+              and a lead can use the revised opening without help.
+            </p>
+          </div>
+          <div class="panel proposed">
+            <h3>Proposed</h3>
+            <p>
+              Give a practitioner and a team lead the revised opening and one
+              recent task they both know. Without coaching, ask each to write
+              down what the agent may do, when it must stop, who checks the
+              result and who makes the final decision.
+            </p>
+            <p>
+              Compare their answers. If they disagree, ask which words left the
+              choice open or whether the team itself hasn’t decided. Revise the
+              guide for a wording problem; leave an unresolved team decision
+              with the team. If the opening is enough, skip the playbook.
+            </p>
+          </div>
+        </div>
+        <p class="source">
+          Compare:
+          <a
+            href="https://helmframework.com/roadmap#work-redesign-kit-and-pilot"
+            >What’s next for HELM</a
+          >
+        </p>
+      </section>
+    </main>
+    <footer>
+      <p class="label">Separate build fix · Applied locally</p>
+      <p>
+        <strong>Before:</strong> CI used Node 22.23.2, below Astro’s minimum of
+        22.23.4. <strong>After:</strong> CI and Docker specify 22.23.4, and the
+        package declares that same minimum. This fix doesn’t change the public
+        guides.
+      </p>
+    </footer>
+  </body>
+</html>

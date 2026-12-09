@@ -8,296 +8,84 @@ audience: 'leadership'
 publicationStatus: 'published'
 frameworkVersion: '1.0.1'
 createdAt: '2026-04-01'
-lastModified: '2026-09-17'
-evidenceReferences:
-  - 'https://www.chronoinnovation.com/resources/ai-agents-team-structure'
-  - 'https://www.mckinsey.com/capabilities/people-and-organizational-performance/our-insights/the-agentic-organization-contours-of-the-next-paradigm-for-the-ai-era'
-  - 'https://www.mckinsey.com/capabilities/quantumblack/our-insights/seizing-the-agentic-ai-advantage'
-  - 'https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai'
-  - 'https://www.deloitte.com/us/en/insights/topics/technology-management/tech-trends/2026/agentic-ai-strategy.html'
-  - 'https://www.deloitte.com/global/en/services/consulting/perspectives/human-agentic-workforce.html'
-  - 'https://www.deloitte.com/us/en/what-we-do/capabilities/applied-artificial-intelligence/content/state-of-ai-in-the-enterprise.html'
-  - 'https://www.deloitte.com/us/en/what-we-do/capabilities/applied-artificial-intelligence/articles/agentic-ai-enterprise-adoption-guide.html'
-  - 'https://www.gartner.com/en/articles/top-technology-trends-2026'
-  - 'https://www.gartner.com/en/articles/intelligent-agent-in-ai'
-  - 'https://www.bassimeledath.com/blog/levels-of-agentic-engineering'
-  - 'https://vibecoding.app/blog/agentic-engineering-for-software-teams'
-  - 'https://www.ideaplan.io/blog/agentic-ai-product-management-guide-2026'
-  - 'https://building.theatlantic.com/from-ux-to-ax-a-product-management-playbook-for-agents-84d85cdd5606'
-  - 'https://cases.media/article/ai-in-2026-five-product-shifts-well-have-to-design-for'
+lastModified: '2026-12-09'
+evidenceReferences: []
 ---
 
-import OrgShift from '../../components/OrgShift.astro';
-import AdoptionTimeline from '../../components/AdoptionTimeline.astro';
-import KpiDashboard from '../../components/KpiDashboard.astro';
-import FailureDiagnostics from '../../components/FailureDiagnostics.astro';
-import MaturityStepper from '../../components/MaturityStepper.astro';
-import EvidenceNote from '../../components/EvidenceNote.astro';
+## Agree who decides
 
-## Organizational Model
+<div id="organizational-model">
 
-<EvidenceNote claim="org-model" />
+**Who checks the work, whose approval is needed, and who decides whether it goes ahead?** Pick a decision your team will make this week. Ask these questions before anyone hands part of the work to an agent. Start with the people already doing the work.
 
-### The Structural Shift
+</div>
 
-When work passes between specialist teams, responsibility can become unclear. Before adding agents, look at one workflow and agree who owns the result and who makes each decision.
+### Checks, approvals and the final decision
 
-One option is a **small cross-functional team**: people with different skills who share responsibility for a feature from start to finish. The examples below call these teams “pods.” Consider whether this arrangement would help your work before changing your team structure.
+<div id="decision-rights-matrix">
 
-<OrgShift />
+In the [customer proposal example](/practitioners#the-operating-loop), sales checks prices against the approved list. Delivery has to agree that the team can meet the dates. Even if the prices are correct, nobody sends the proposal while a delivery date is in doubt. Once delivery agrees, the sales lead decides whether to send it.
 
-In this example, a cross-functional team owns a feature through delivery, with agents helping on bounded tasks. Review whether that arrangement would improve your current handoffs.
+</div>
 
-### Roles with Explicit Authority
+For your own decision, agree on three things:
 
-<EvidenceNote claim="staffing" />
+- **Who checks what?** Name the reviewer, what they’ll check against, and where they’ll leave any concerns. Someone can advise on a risk without having the authority to accept it.
+- **What needs approval?** Name the person who can withhold approval, and what the team should do if that person says no or is unavailable. Silence doesn’t count as approval.
+- **Who decides?** Give one person responsibility for the final choice. They can still return the work for changes after the checks and approvals are complete.
 
-These nine roles describe responsibilities to assign. The people covering them need authority, time and support. One person may cover several responsibilities; a separate position is a decision about workload and risk. Model hosting and inference responsibilities apply when the product needs that infrastructure.
+**Illustrative example: who can release a product change?** On one team, the AI architect advises on technical risks. The reliability lead must approve the recovery plan. If they withhold approval, the release waits. Once they approve, the product manager decides whether to release or wait. See the [software team’s decision rights matrix](/software-technology#decision-rights-matrix) for more decisions to discuss.
 
-### Engineering Roles
+## Make the handoff clear
 
-#### AI Architect
+<div id="the-structural-shift">
 
-**Owns:** End-to-end orchestration and structural decisions.
+Follow a recent piece of work from the first request to the person who used it. Ask each person where they had to wait, guess, or repeat a check. Before changing the team structure, try fixing one handoff.
 
-Responsibilities:
+</div>
 
-- Selects models and defines which model handles which task
-- Designs data flow from input to output
-- Decides orchestration pattern (single agent, multi-agent, workflow)
-- Defines failure modes and recovery paths
-- Makes the structural decisions the rest of the team builds on
+For example, if the sales lead receives a proposal with a delivery date but can’t tell who confirmed it, ask delivery to mark the date as confirmed or still open on the draft. Give someone time to resolve open dates. A new job title won’t settle them.
 
-See the [Staff / Principal Engineer guide](/roles/staff-engineer) for examples and skills to discuss.
+<div id="roles-with-explicit-authority">
 
-#### AI Reliability Engineer
+Give the person responsible time and authority to do the work, including authority to stop it. If the same person drafts, checks and approves, ask whether the stakes call for a second reviewer. The [software team example](/software-technology#roles-with-explicit-authority) shows how people with different skills can share the work.
 
-**Owns:** Observability, cost measurement, and failure recovery. The SRE equivalent for AI systems.
+</div>
 
-Responsibilities:
+## Help the team learn from one trial
 
-- Defines what to measure to know the system works
-- Monitors cost per execution and flags unsustainable patterns
-- Manages failure detection and recovery mechanisms
-- Owns the guardrail stack implementation and enforcement
-- Runs incident response for agent-related failures
+<div id="adoption-roadmap">
 
-See the [SRE / DevOps Engineer guide](/roles/sre-devops-engineer) for examples and skills to discuss.
+Choose one recurring task and one decision the trial should help you make. For example: should we keep using the agent to draft proposals? Agree what a good result looks like, how the work is done now, and what would make you stop. Limit access and arrange review before the first draft.
 
-#### Evaluation Lead
+</div>
 
-**Owns:** The approach to checking agent outputs, including criteria, examples and the limits of automated checks.
+Ask the team: what did people learn by doing the part we’re handing to the agent, and how will they practice it now? For example, before a new colleague sees the agent’s draft, ask them to read the customer’s request and mark the dates they would check with delivery. Then look at the draft together. Did it promise a date they flagged? Delivery still needs to confirm it.
 
-Responsibilities:
+At your next team review, put a draft beside the checked version. Ask the reviewer to show one correction and explain how they spotted it. Let someone else try that check. If the problem was a missing source, fix the brief; if nobody could tell whether a promise was authorized, fix the handoff. Name who will make the change and when you’ll try it again.
 
-- Defines "how do we know this is good enough to ship?"
-- Designs eval suites for agent behavior (beyond standard test suites)
-- Sets passing thresholds and quality bars
-- Ensures evaluation runs before every ship decision
-- Tracks quality metrics over time to detect drift
+<div id="maturity-model">
 
-Agree how output evaluation and product testing are covered in your team. See the [QA Engineer / SDET guide](/roles/qa-engineer) for examples of both.
+Look at how the team handles the work together. One person’s skill with an agent doesn’t tell you whether the next reviewer has the knowledge or time they need. Try a [shared-skill exercise](/competencies) to practice a particular check without rating each other.
 
-#### Product Engineer
+</div>
 
-**Owns:** Feature velocity and integration.
+## Decide what to change
 
-Responsibilities:
+<div id="measurement-and-failure-modes">
 
-- Runs the agent execution loop for scoped delivery tasks
-- Creates and maintains task templates and agent instructions
-- Integrates agent-generated output into the product
-- Ensures agent output meets product requirements and UX standards
-- Manages the Plan-Execute-Verify-Ship-Learn loop (see [Practitioner Guide](/practitioners))
+Compare similar tasks with and without the agent. Did the customer get an accurate proposal by the agreed date? Count the time spent checking and correcting it as well as the time spent drafting. Ask the people doing the work where that time went.
 
-See the [Software Engineer guide](/roles/software-engineer) for examples and skills to discuss.
+</div>
 
-#### Platform Engineer
+If drafts arrive sooner but wait longer for review, look at a few late proposals. The delay might be the size of the drafts, the number arriving at once, or a missing approval. Try a smaller batch or resolve the approval question before asking reviewers to work faster.
 
-**Owns:** Shared execution infrastructure, including model hosting and inference when the product requires them.
-
-Responsibilities:
-
-- Manages compute infrastructure for agent execution
-- Optimizes cost-efficiency at the infrastructure layer
-- Handles latency and reliability of model inference
-- Implements the governance layer (registry, access control, observability)
-- Manages secrets, API keys, and secure agent-to-system connectivity
-
-See the [Platform Engineer guide](/roles/platform-engineer) for examples and skills to discuss.
-
-#### Engineering Manager
-
-**Owns:** Team capability, learning support and review of delivery results.
-
-Responsibilities:
-
-- Uses the Maturity Model to discuss working practices and the checks they need
-- Finds workflow bottlenecks and helps people build relevant skills
-- Defines and enforces the team's operating rhythm around the Plan-Execute-Verify-Ship-Learn loop
-- Reviews handoffs and responsibilities before changing team structure
-- Reviews user outcomes, quality and effort alongside delivery volume
-- Coaches engineers on judgment, review quality, and context engineering
-- Discusses workload, concerns and learning needs with the people affected
-
-See the [Engineering Manager guide](/roles/engineering-manager) for examples and skills to discuss.
-
-### Product Roles
-
-#### Product Manager
-
-**Owns:** Problem definition, acceptance criteria, and product quality.
-
-Responsibilities:
-
-- Defines what to build and why (the "Plan" phase of the operating loop)
-- Writes acceptance criteria that agents can execute against
-- Reviews agent output for product correctness (does it solve the user's problem?)
-- Chooses the detail a task needs, including constraints and examples of acceptable results
-- Tracks product outcome metrics alongside delivery metrics
-
-See the [Product Manager guide](/roles/product-manager) for examples and skills to discuss.
-
-#### Product Designer
-
-**Owns:** UX quality, design system, and interaction patterns.
-
-Responsibilities:
-
-- Maintains the design system that agents generate from (tokens, components, patterns)
-- Reviews agent-generated UI for UX quality and design consistency
-- Defines design tokens and component specifications as agent instructions
-- Designs interactions, reviews generated interfaces and improves shared design guidance
-- Addresses the emerging discipline sometimes called Agent Experience (AX): designing for both human and agent actors
-
-See the [Product Designer guide](/roles/product-designer) for examples and skills to discuss.
-
-#### QA Engineer
-
-**Owns:** Product-level quality from the user's perspective. Distinct from the Evaluation Lead.
-
-Responsibilities:
-
-- Translates acceptance criteria into testable assertions
-- Builds evaluation suites that validate product behavior, not just code correctness
-- Monitors quality drift from a user-facing perspective (UX regressions, accessibility, copy errors)
-- Works with the Evaluation Lead on comprehensive quality coverage
-
-**Working with the Evaluation Lead:** Check whether the agent output meets its instructions and technical requirements, then whether the resulting product works for users. Agree the checks and handoffs so both responsibilities are covered.
-
-> Use the [role guides](/roles) to discuss responsibilities, relevant experience and learning needs.
-
-### Scaling Path
-
-The team sizes below are illustrations, not staffing requirements. Start with the responsibilities your work needs and review how much time and expertise each takes.
-
-**Example: smaller team (7–8 people):**
-
-- 1 AI Architect (leads)
-- 2-3 Product Engineers
-- 1 AI Reliability Engineer (may share duties with the Architect early on)
-- 1 Engineering Manager
-- 1 Product Manager (may be part-time)
-- 1 Product Designer (may be shared across pods early on)
-
-**Example: larger team (11–16 people):**
-
-- 1 AI Architect
-- 3-4 Product Engineers (some specializing in different surfaces)
-- 1-2 AI Reliability Engineers
-- 1-2 Evaluation Leads
-- 1 Platform Engineer
-- 1-2 Engineering Managers (one per pod at scale)
-- 1 Product Manager
-- 1-2 Product Designers
-- 1 QA Engineer
-
-Give each responsibility a named owner with enough time and authority to do the work. If one person covers several areas, check that the workload is realistic and that review remains effective.
-
-### Decision Rights Matrix
-
-<EvidenceNote claim="decision-rights" />
-
-Use the roles below as starting points for assigning decisions. Name one accountable decision owner, the people to consult and any required approvals. Where a row lists several roles, resolve that choice before using the table.
-
-| Decision                          | Roles to involve               | Further input       | What to consider                                                                 |
-| --------------------------------- | ------------------------------ | ------------------- | -------------------------------------------------------------------------------- |
-| Model selection                   | AI Architect + Evaluation Lead | Product Engineer    | Technical fit + eval data must align                                             |
-| Orchestration pattern             | AI Architect                   | Team                | Task structure, integration, cost and failure handling                           |
-| Cost control                      | AI Reliability Engineer        | AI Architect        | Token spend, compute budgets, cost alerts                                        |
-| Eval thresholds ("can we ship?")  | Evaluation Lead                | Product, Architect  | Agree the checks before reviewing the output                                     |
-| Feature prioritization            | Product Manager + AI Architect | Team                | Architect says what's feasible, PM decides what matters                          |
-| What to build (problem selection) | Product Manager                | Architect, Team     | PM owns problem definition; engineering owns solution                            |
-| Acceptance criteria               | Product Manager                | Engineering, Design | Criteria must be agent-executable; PM defines, engineering validates feasibility |
-| UX quality standards              | Product Designer               | PM, Engineering     | Design system compliance, accessibility, interaction quality                     |
-| Design system changes             | Product Designer               | PM, AI Architect    | Components and tokens agents generate from                                       |
-| Product-level quality thresholds  | QA Engineer                    | PM, Evaluation Lead | User-facing quality distinct from agent output correctness                       |
-| Architecture decisions            | AI Architect                   | Team                | People approve architecture and accept its consequences                          |
-| Security decisions                | AI Architect + Reliability Eng | Team                | People approve changes and accept security risk                                  |
-| Release decisions                 | Product Manager + AI Architect | Reliability Eng     | Human judgment on production readiness                                           |
-
-Involve the people affected and make the final decision owner clear. Record how to raise concerns and resolve disagreements.
-
----
-
-## Maturity Model
-
-<EvidenceNote claim="maturity" />
-
-The full five-level maturity model (dimension tables, assessment criteria, prerequisites, and failure modes for each level) lives in the [Practitioner Guide](/practitioners#maturity-model). Both guides share this model so practitioners and leaders use a common vocabulary.
-
-<MaturityStepper variant="compact" />
-
-Use the levels to discuss workflows, not to score people. One person’s tool adoption does not determine the team’s capability. Check the actual handoffs, review capacity and support needed.
-
-Use what you observe to choose a next step in the [Adoption Roadmap](#adoption-roadmap) and relevant questions in [Measurement](#measurement-and-failure-modes).
-
----
-
-## Adoption Roadmap
-
-<EvidenceNote claim="adoption" />
-
-This four-phase example uses a 180-day schedule to organize a trial and possible expansion. Adapt its dates and activities to your team. Expand when the work and checks justify it; a calendar date or task count does not prove readiness.
-
-<AdoptionTimeline />
-
----
-
-## Measurement and Failure Modes
-
-### KPI Dashboard
-
-<EvidenceNote claim="kpis" />
-
-Choose key performance indicators (KPIs) that help answer a decision your team faces. Review user outcomes, quality and total effort together. The suggested directions below need context; none is a score for an individual.
-
-<KpiDashboard />
-
-### Six Failure Modes
-
-<EvidenceNote claim="failures" />
-
-These examples describe symptoms, possible explanations and actions to try. Investigate the cause in your own work before choosing a response.
-
-<FailureDiagnostics />
-
----
+Decide together whether to keep the trial as it is, change it, or stop. Expand only when the results and the team’s ability to check the extra work support that decision. More drafts, more people using an agent or a date on a calendar won’t tell you that on their own.
 
 ## Further Reading
 
-- [_Building AI Agents Without Organizational Chaos_](https://www.chronoinnovation.com/resources/ai-agents-team-structure) — Chrono Innovation
-- [_The Agentic Organization_](https://www.mckinsey.com/capabilities/people-and-organizational-performance/our-insights/the-agentic-organization-contours-of-the-next-paradigm-for-the-ai-era) — McKinsey
-- [_Seizing the Agentic AI Advantage_](https://www.mckinsey.com/capabilities/quantumblack/our-insights/seizing-the-agentic-ai-advantage) — McKinsey
-- [_The State of AI in 2025_](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai) — McKinsey
-- [_Agentic AI Strategy_](https://www.deloitte.com/us/en/insights/topics/technology-management/tech-trends/2026/agentic-ai-strategy.html) — Deloitte
-- [_Human-Agentic Workforce_](https://www.deloitte.com/global/en/services/consulting/perspectives/human-agentic-workforce.html) — Deloitte
-- [_State of AI in the Enterprise 2026_](https://www.deloitte.com/us/en/what-we-do/capabilities/applied-artificial-intelligence/content/state-of-ai-in-the-enterprise.html) — Deloitte
-- [_Agentic AI Enterprise Adoption_](https://www.deloitte.com/us/en/what-we-do/capabilities/applied-artificial-intelligence/articles/agentic-ai-enterprise-adoption-guide.html) — Deloitte
-- [_Top Strategic Technology Trends 2026_](https://www.gartner.com/en/articles/top-technology-trends-2026) — Gartner
-- [_Five Stages of Agentic Evolution_](https://www.gartner.com/en/articles/intelligent-agent-in-ai) — Gartner
-- [_The 8 Levels of Agentic Engineering_](https://www.bassimeledath.com/blog/levels-of-agentic-engineering) — Eledath
-- [_Agentic Engineering for Software Teams_](https://vibecoding.app/blog/agentic-engineering-for-software-teams) — vibecoding.app
-- [_Agentic AI for PMs_](https://www.ideaplan.io/blog/agentic-ai-product-management-guide-2026) — IdeaPlan
-- [_From UX to AX_](https://building.theatlantic.com/from-ux-to-ax-a-product-management-playbook-for-agents-84d85cdd5606) — The Atlantic
-- [_Five Product Shifts_](https://cases.media/article/ai-in-2026-five-product-shifts-well-have-to-design-for) — cases.media
+The [Practitioner Guide](/practitioners) has a brief your team can try on its next task. For a team building software, the [Software &amp; Technology guide](/software-technology) includes:
+
+- One way to divide responsibility across <a id="engineering-roles" href="/software-technology#engineering-roles">engineering</a> and <a id="product-roles" href="/software-technology#product-roles">product and design</a>, with <a id="scaling-path" href="/software-technology#scaling-path">examples for teams of different sizes</a>. These aren’t hiring requirements.
+- An [example adoption roadmap](/software-technology#adoption-roadmap) and [five ways of working with agents](/software-technology#maturity-model).
+- A <a id="kpi-dashboard" href="/software-technology#kpi-dashboard">dashboard of software delivery and product measures</a> and <a id="six-failure-modes" href="/software-technology#six-failure-modes">six problems to investigate</a> when results disappoint.

@@ -7,7 +7,7 @@ order: 3
 publicationStatus: 'published'
 frameworkVersion: '1.0.1'
 createdAt: '2026-04-01'
-lastModified: '2026-09-17'
+lastModified: '2026-12-09'
 evidenceReferences: []
 category: 'engineering'
 evolved_from: ['Engineering Manager', 'Development Manager', 'Team Lead']
@@ -60,7 +60,7 @@ day_in_life: |
 
   In the team review, you compare delivery time, defects and review effort. The team chooses one change to its task briefs and pairs two colleagues to try it. You agree when to check whether it helped.
 helm_connection: |
-  Use the [Leadership Guide](/leadership) to discuss responsibilities and the [Adoption Roadmap](/leadership#adoption-roadmap) to plan a small trial. The [KPI Dashboard](/leadership#kpi-dashboard) and [Maturity Model](/practitioners#maturity-model) are prompts for understanding the work, not scores for individuals.
+  Use the [Leadership Guide](/leadership) to discuss responsibilities and the [Adoption Roadmap](/software-technology#adoption-roadmap) to plan a small trial. The [KPI Dashboard](/software-technology#kpi-dashboard) and [Maturity Model](/software-technology#maturity-model) are prompts for understanding the work, not scores for individuals.
 
   [Principle 6: Team-Wide Adoption Over Individual Mastery](/foundation#principle-6-team-wide-adoption-over-individual-mastery) supports shared practice, clear handoffs and help for people who need it.
 ---

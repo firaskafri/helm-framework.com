@@ -1,6 +1,7 @@
 ---
 import Reference from '../layouts/Reference.astro';
 import CompetencyExamples from '../components/CompetencyExamples.astro';
+import { SHARED_SKILLS_UPDATED_AT } from '../data/site';
 import {
   SHARED_COMPETENCIES,
   COMPETENCY_EXAMPLE_THEMES,
@@ -9,6 +10,7 @@ import {
 
 <Reference
   title="Shared skills for working with AI"
+  lastModified={new Date(SHARED_SKILLS_UPDATED_AT)}
   description="Choose a skill and your role for practical guidance, everyday AI-assisted work examples and a small exercise to help you improve."
 >
   <h1>Shared skills for working with AI</h1>

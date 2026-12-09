@@ -1,6 +1,6 @@
 # HELM — Human-first Execution and Leadership Model
 
-A framework for product development teams building with AI agents. Principles, patterns, guardrails, and a roadmap for adoption.
+A framework for deciding how people and AI agents work together. The Practitioner and Leadership guides are shared across fields. Software & Technology is the first detailed application.
 
 See [`ROADMAP.md`](ROADMAP.md) for simplicity-first priorities: clearer guidance, shared competency evaluation and an optional playbook/pilot. The [parked ideas](docs/roadmap-backlog.md) and [roadmap history](docs/roadmap-history.md) preserve earlier scope and decisions.
 
@@ -10,7 +10,8 @@ HELM separates narrative, structured framework records, and rendering:
 
 - `src/content/docs/foundation.md` owns the Foundation narrative and six principles.
 - `src/content/docs/practitioners.mdx` owns Practitioner Guide narrative and composition; `src/data/practitioners.ts` owns its structured patterns, guardrails, operating loop, task matrix, and maturity levels.
-- `src/content/docs/leadership.mdx` owns Leadership Guide narrative, leadership authority definitions, and the Decision Rights Matrix; `src/data/leadership.ts` owns organizational shifts, adoption phases, KPIs, and failure modes.
+- `src/content/docs/leadership.mdx` owns shared leadership guidance on decisions, handoffs, and learning; `src/data/leadership.ts` owns organizational shifts, adoption phases, KPIs, and failure modes.
+- `src/content/docs/software-technology.mdx` owns the specialist application, including agent architecture and the nine example technical and product responsibilities.
 - `src/content/roles/*.md` owns the eight role-transformation and hiring guides.
 - `src/data/shared-competencies.ts` owns the five shared competencies on the roles index and the role-by-competency practice guides at `/competencies`.
 - `src/data/universal-competencies.ts` preserves the earlier shared vocabulary for reference; it is not the current public list.
@@ -44,7 +45,7 @@ Changing one version does not imply a change to the other.
 src/
 ├── content.config.ts        # Zod schemas for docs and roles collections
 ├── content/
-│   ├── docs/                # Foundation, Practitioner Guide, Leadership Guide
+│   ├── docs/                # Foundation, shared guides, Software & Technology
 │   └── roles/               # 8 role transformation pages
 ├── components/              # Astro components (all with interface Props)
 ├── data/
@@ -64,7 +65,7 @@ src/
 │   └── resolveSiteOrigin.ts # Canonical URL resolution
 ├── pages/                   # Astro file-based routing
 │   ├── index.astro          # Home
-│   ├── [slug].astro         # /foundation, /practitioners, /leadership
+│   ├── [slug].astro         # Shared guides and /software-technology
 │   ├── roles/
 │   │   ├── index.astro      # Roles overview
 │   │   ├── [slug].astro     # Individual role pages

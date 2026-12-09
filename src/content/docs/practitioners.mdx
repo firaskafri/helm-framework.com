@@ -1,160 +1,89 @@
 ---
 id: 'practitioners'
 title: 'Practitioner Guide'
-subtitle: 'How we build and operate with AI agents day-to-day.'
+subtitle: 'Choose what to delegate to an agent.'
 description: 'Choose tasks, set limits, check results, and learn from day-to-day work with AI agents.'
 order: 2
 audience: 'practitioners'
 publicationStatus: 'published'
 frameworkVersion: '1.0.1'
 createdAt: '2026-04-01'
-lastModified: '2026-09-17'
-evidenceReferences:
-  - 'https://www.anthropic.com/engineering/building-effective-agents'
-  - 'https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents'
-  - 'https://www.kaggle.com/whitepaper-agents'
-  - 'https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/'
-  - 'https://vibecoding.app/blog/agentic-engineering-for-software-teams'
-  - 'https://www.bassimeledath.com/blog/levels-of-agentic-engineering'
-  - 'https://www.gartner.com/en/articles/top-technology-trends-2026'
-  - 'https://www.gartner.com/en/articles/intelligent-agent-in-ai'
----
-
-import PatternSelector from '../../components/PatternSelector.astro';
-import GuardrailStack from '../../components/GuardrailStack.astro';
-import OperatingLoop from '../../components/OperatingLoop.astro';
-import TaskMatrix from '../../components/TaskMatrix.astro';
-import MaturityStepper from '../../components/MaturityStepper.astro';
-import EvidenceNote from '../../components/EvidenceNote.astro';
-
-For day-to-day agent-assisted work, start with the [operating loop](#the-operating-loop). If you are designing an agent workflow or product, the architecture patterns below help you compare options. Choose the detail relevant to your task.
-
-## Agent Architecture Patterns
-
-### Agent Anatomy
-
-<EvidenceNote claim="agent-anatomy" />
-
-These five parts help explain how an agent works.
-
-| Component        | What It Does                                                                 | Example                                                  |
-| ---------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------- |
-| **Model**        | A language model (LLM) generates outputs and may choose which tools to call. | Drafting an answer or selecting a tool                   |
-| **Tools**        | External functions, APIs, or systems the agent can invoke.                   | Database queries, web search, code execution, file I/O   |
-| **Instructions** | Explicit guidelines, scope constraints, and behavioral rules.                | System prompts, AGENTS.md, rules files, policy documents |
-| **Memory**       | Information retained across interactions, with access and retention limits.  | Conversation history, task state, saved project context  |
-| **Retrieval**    | Looks up information the task needs.                                         | Document search, a knowledge base, project files         |
-
-Products combine these parts differently. Check which information and tools your agent actually uses.
-
-### Workflows vs. Agents
-
-<EvidenceNote claim="workflows" />
-
-Anthropic offers a useful distinction between workflows and agents:
-
-| Dimension          | Workflows                                   | Agents                                       |
-| ------------------ | ------------------------------------------- | -------------------------------------------- |
-| **Control**        | Follows steps defined in advance            | Chooses steps as the task proceeds           |
-| **Predictability** | The path is defined; results can still vary | Both the path and results can vary           |
-| **Flexibility**    | Limited to the paths you define             | Can choose among permitted actions           |
-| **Best for**       | Well-defined, repeatable tasks              | Open-ended problems with unpredictable steps |
-| **Cost/latency**   | Measure calls and time for the workflow     | Set limits and measure time and cost         |
-| **Error handling** | Defined checks and recovery steps           | Feedback, stopping conditions and escalation |
-
-**Use a workflow when you can define the steps in advance. Consider an agent when the next step depends on what it finds.** In either case, agree how to check the result and when to stop.
-
-### Tool Types
-
-<EvidenceNote claim="tool-risk" />
-
-These three tool categories help you plan access and checks:
-
-**Data tools** retrieve context and information. They can expose sensitive data even when they cannot change it.
-Examples: Query databases, read documents, search the web, pull CRM records.
-
-**Action tools** change something in a system. Consider who is affected and how a mistake could be corrected.
-Examples: Send emails, update records, create tickets, issue refunds, deploy code.
-
-**Orchestration tools** let an agent ask another agent to carry out part of the work.
-Examples: A "research agent" callable by a "manager agent," a specialist agent invoked by a triage agent.
-
-Assess each tool’s risk by what it can access, who could be affected, and whether a mistake can be undone. Use that assessment to choose the limits and checks it needs.
-
-### Composition Patterns
-
-<EvidenceNote claim="patterns" />
-
-These eight patterns are options to compare. Start with the simplest approach that meets the task’s needs; additional agents or steps should address a problem you have observed.
-
-<PatternSelector />
-
----
-
-## The Guardrail Stack
-
-<EvidenceNote claim="fnd-guardrails" />
-
-The five layers help you review scope, quality, policy, human decisions and shared oversight. Consider each layer before expanding the work. The controls you need depend on the task and its consequences. See [Principle 4: Guardrails Are Non-Negotiable](/foundation#principle-4-guardrails-are-non-negotiable).
-
-<GuardrailStack />
-
+lastModified: '2026-12-09'
+evidenceReferences: []
 ---
 
 ## The Operating Loop
 
+Choose one task you already do. Before handing any part of it to an agent, agree what the agent may do and who decides whether to use the result.
+
 ### The Plan-Execute-Verify-Ship-Learn Cycle
 
-<EvidenceNote claim="operating-loop" />
+**Illustrative example: drafting a customer proposal.**
 
-Use this loop in an existing task or review. Agree the work, carry it out, check it, decide whether to use it and learn from the result. In software work, automated checks may run in continuous integration (CI) before a pull request (PR) is merged.
+1. <strong id="plan">Plan:</strong> The sales lead sets the brief and gives the
+   agent approved prices and delivery dates. It has no access to send email.
+2. <strong id="execute">Execute:</strong> The agent drafts the proposal. If a
+   price is missing, it stops and asks the sales lead rather than guessing.
+3. <strong id="verify">Verify:</strong> Sales checks the prices against the
+   approved list. Delivery checks the dates and commitments.
+4. <strong id="ship">Ship:</strong> The sales lead decides whether to send the
+   checked proposal to the customer or return it for changes.
+5. <strong id="learn">Learn:</strong> If a reviewer had to correct a price, the
+   sales lead checks the source and updates the brief before the next proposal.
 
-<OperatingLoop />
+**Try it on your task:** Write a short brief you could give to a colleague. What may the agent do, and what information may it use? When must it stop and ask for help? Who checks the result, against what source? Who makes the final decision?
 
-### Task Classification Matrix
+**A short software example:** An engineer asks an agent to fix an error message. It may change the wording, but must stop if the fix requires a change to how the product works. A designer checks that the message tells the user what to do; the engineer tests it and decides whether to include the change. If a test missed the original error, the team adds that case for next time. See [the software team's operating loop](/software-technology#the-operating-loop) for the detailed checks.
 
-<EvidenceNote claim="classification" />
+## The Human-Agent Boundary
 
-Discuss two questions: **boundedness** means how clearly the task is defined; **risk** means what could happen if it goes wrong. The examples below are starting points. Access, data sensitivity and the limits of your checks can change the classification.
+Ask: **“If the agent gets this wrong, what happens, and how will we notice?”** A draft and a decision to send it have different consequences. A reader who needs a corrected proposal may already have acted on the first one.
 
-<TaskMatrix />
+- If you can describe the task and check the result, let the agent try that part within agreed limits.
+- If the work involves a commitment to someone else, name the person whose approval is needed. Keep the agent from making the commitment itself.
+- If you don’t know what a mistake would cost or how to detect it, keep the work with a person until you understand it better.
 
-### The Human-Agent Boundary
+For software and product examples arranged by how clear the task is and what could go wrong, see the <a id="task-classification-matrix" href="/software-technology#task-classification-matrix">task classification matrix</a>.
 
-Ask: **“If the agent gets this wrong, what happens, and how will we notice?”**
+## The Guardrail Stack
 
-- For a bounded, reversible task, an agent may execute within agreed permissions and checks.
-- If a mistake could affect a customer, agree the human review and approval needed before use.
-- For security-sensitive or production changes, a person owns the decision and explicitly limits any agent assistance.
-- If the consequences are unclear, investigate them before delegating.
+Use these five questions to set limits and checks before you start. A written instruction alone cannot restrict access.
 
-A passing check only covers what it tests. Revisit the boundary when the task, tools or evidence change; you may need more human involvement as well as less.
+1. <strong id="layer-1-scope">Scope:</strong> What may the agent read or change?
+   Give it only that access. For the proposal, it needs approved facts and
+   somewhere to write a draft, not access to the sales lead’s mailbox.
+2. <strong id="layer-2-quality-guardrails">Quality:</strong> What would make
+   this result wrong? Check the price against the approved list even if the
+   total adds up.
+3. <strong id="layer-3-policy">Policy:</strong> Which rules apply to the
+   information you share? Leave out another customer’s terms, even as an
+   example.
+4. <strong id="layer-4-human-decision">Human decision:</strong> Which action
+   needs a person’s say-so? Keep the proposal as a draft until the sales lead
+   has decided.
+5. <strong id="layer-5-governance">Shared oversight:</strong> If something goes
+   wrong, can the team find who was responsible, what the agent used and which
+   version went to the customer? Keep the records the task needs and limit who
+   can see them.
 
-The [role guides](/roles) discuss responsibilities and learning. Use the [Role skills explorer](/roles/competency-map) to compare the skills in those guides, or choose a [shared-skill practice guide](/competencies) for your role.
+Use [Principle 4](/foundation#principle-4-guardrails-are-non-negotiable) when discussing these limits with your team. The [software guardrail checklist](/software-technology#the-guardrail-stack) shows technical ways to put them in place.
 
----
+## Decide whether to keep using the agent
 
-## Maturity Model
+<div id="maturity-model">
 
-<EvidenceNote claim="maturity" />
+**Illustrative example: should the agent keep drafting proposals?**
 
-These five levels describe patterns of agent use, drawing on Eledath’s “Levels of Agentic Engineering.” Use them to discuss the checks, skills and support a workflow needs. They do not establish a team’s performance or require every team to move to a higher number.
+Compare a few similar proposals prepared with and without the agent. Check prices and commitments for accuracy. Count the time spent drafting, checking and correcting each proposal.
 
-> The [Leadership Guide](/leadership#maturity-model) has a short version of these levels for team discussions.
+</div>
 
-<MaturityStepper />
+If the checked proposals are as accurate and take less time overall, keep the agent on drafts. That comparison gives no reason to grant permission to send: the sales lead still makes that decision. If the agent saves drafting time but creates more work in review than it saves, revise the brief or return to drafting by hand.
 
-Look at the actual workflow and handoffs. One person’s tool adoption is not a formula for team capability, and a well-controlled simple workflow may be the right choice.
-
----
+Software teams can compare [five ways of working with agents](/software-technology#maturity-model). A team can stay with the simplest approach that works; the levels aren’t scores for people.
 
 ## Further Reading
 
-- [_Building Effective Agents_](https://www.anthropic.com/engineering/building-effective-agents) — Anthropic
-- [_A Practical Guide to Building Agents_](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents) — OpenAI
-- [_AI Agents Whitepaper_](https://www.kaggle.com/whitepaper-agents) — Google
-- [_Cloud Adoption Framework_](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/) — Microsoft
-- [_Agentic Engineering for Software Teams_](https://vibecoding.app/blog/agentic-engineering-for-software-teams) — vibecoding.app
-- [_The 8 Levels of Agentic Engineering_](https://www.bassimeledath.com/blog/levels-of-agentic-engineering) — Eledath
-- [_Top Strategic Technology Trends 2026_](https://www.gartner.com/en/articles/top-technology-trends-2026) — Gartner
-- [_Five Stages of Agentic Evolution_](https://www.gartner.com/en/articles/intelligent-agent-in-ai) — Gartner
+Bring your brief and a checked result to a colleague. Choose a [shared-skill exercise](/competencies) to practice together, or use the [Leadership Guide](/leadership#decision-rights-matrix) if you need to settle who can approve the work.
+
+If you’re building an agent, <a id="agent-architecture-patterns" href="/software-technology#agent-architecture-patterns">Software &amp; Technology</a> explains <a id="agent-anatomy" href="/software-technology#agent-anatomy">how an agent works</a>, <a id="workflows-vs-agents" href="/software-technology#workflows-vs-agents">when to use a fixed workflow</a>, <a id="tool-types" href="/software-technology#tool-types">how to choose tools and permissions</a> and <a id="composition-patterns" href="/software-technology#composition-patterns">ways to combine steps or agents</a>.

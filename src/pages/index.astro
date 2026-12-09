@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import HelmMark from '../components/HelmMark.astro';
 import Nav from '../components/Nav.astro';
 import CreatorAttribution from '../components/CreatorAttribution.astro';
+import PlannedRoleGuides from '../components/PlannedRoleGuides.astro';
 import {
   SITE_NAME,
   SITE_FULL_NAME,
@@ -22,7 +23,13 @@ import '../styles/home.css';
 const foundation = (await loadDocs()).find((doc) => doc.id === 'foundation');
 if (!foundation?.data.principles)
   throw new Error('Foundation principles are required');
-const roles = (await loadRoles()).sort((a, b) => a.data.order - b.data.order);
+const featuredRoles = (await loadRoles())
+  .filter((role) =>
+    ['software-engineer', 'product-manager', 'product-designer'].includes(
+      role.id,
+    ),
+  )
+  .sort((a, b) => a.data.order - b.data.order);
 const lastModified = new Date(
   UPDATES_LAST_MODIFIED > SITE_UPDATED_AT
     ? UPDATES_LAST_MODIFIED
@@ -167,7 +174,7 @@ const dateLabel = (date: string) =>
           </span>
         </a>
       </div>
-      <details class="work-example" id="work">
+      <details class="work-example" id="work" open>
         <summary>
           <span class="eyebrow">In practice</span>
           <span class="example-title">Who owns an agent-drafted proposal?</span>
@@ -189,8 +196,9 @@ const dateLabel = (date: string) =>
               The sales lead remains responsible for the proposal.
             </strong>
           </p>
-          <a class="text-link" href="/practitioners#the-human-agent-boundary">
-            Read about delegation and review <span aria-hidden="true">→</span>
+          <a class="text-link" href="/practitioners#the-operating-loop">
+            Follow the proposal from brief to decision{' '}
+            <span aria-hidden="true">→</span>
           </a>
         </div>
       </details>
@@ -204,28 +212,25 @@ const dateLabel = (date: string) =>
           the result.
         </p>
         <div class="role-columns">
-          {(['engineering', 'product'] as const).map((category) => (
-            <div>
-              <h3>{category === 'engineering' ? 'Engineering' : 'Product'}</h3>
-              {roles
-                .filter((role) =>
-                  category === 'product'
-                    ? ['product-manager', 'product-designer'].includes(role.id)
-                    : role.data.category === category,
-                )
-                .slice(0, category === 'engineering' ? 3 : 2)
-                .map((role) => (
-                  <a href={`/roles/${role.id}`}>
-                    {role.data.title} <span aria-hidden="true">↗</span>
-                  </a>
-                ))}
-              {category === 'engineering' && (
-                <a class="muted-link" href="/roles">
-                  All engineering roles <span aria-hidden="true">→</span>
+          <div>
+            <h3>
+              <a href="/software-technology">Software &amp; Technology</a>
+            </h3>
+            <div class="role-links">
+              {featuredRoles.map((role) => (
+                <a href={`/roles/${role.id}`}>
+                  {role.data.title} <span aria-hidden="true">↗</span>
                 </a>
-              )}
+              ))}
+              <a class="muted-link" href="/roles">
+                See all available role guides <span aria-hidden="true">→</span>
+              </a>
             </div>
-          ))}
+          </div>
+          <div>
+            <h3>Planned role guides</h3>
+            <PlannedRoleGuides />
+          </div>
         </div>
       </div>
       <div class="skill-resource" id="skills">

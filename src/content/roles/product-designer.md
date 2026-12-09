@@ -7,7 +7,7 @@ order: 8
 publicationStatus: 'published'
 frameworkVersion: '1.0.1'
 createdAt: '2026-04-01'
-lastModified: '2026-09-17'
+lastModified: '2026-12-09'
 evidenceReferences: []
 category: 'product'
 evolved_from:
@@ -62,9 +62,9 @@ day_in_life: |
 
   For a new interaction, you document loading, error and success states, along with focus order and copy. You test the resulting flow and update the example where people misunderstand the next step.
 helm_connection: |
-  The [Product Designer](/leadership#product-designer) responsibilities connect to [Layer 2: Quality](/practitioners#layer-2-quality-guardrails) and the [Verify](/practitioners#verify) phase. Check design-system use, accessibility and the experience of completing the task.
+  The [Product Designer](/software-technology#product-designer) responsibilities connect to [Layer 2: Quality](/software-technology#layer-2-quality-guardrails) and the [Verify](/software-technology#verify) phase. Check design-system use, accessibility and the experience of completing the task.
 
-  Use the [Decision Rights Matrix](/leadership#decision-rights-matrix) to agree who approves design-system changes and quality standards.
+  Use the [Decision Rights Matrix](/software-technology#decision-rights-matrix) to agree who approves design-system changes and quality standards.
 ---
 
 <span id="the-shift"></span>

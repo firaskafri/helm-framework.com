@@ -1,0 +1,65 @@
+---
+const plannedGuides = ['Sales', 'Account Management', 'Content Writing'];
+---
+
+<ul class="planned-guides" role="list" aria-label="Planned role guides">
+  {plannedGuides.map((title) => {
+    const id = `planned-${title.toLowerCase().replaceAll(' ', '-')}`;
+    return (
+      <li tabindex="0" aria-labelledby={id} aria-describedby={`${id}-status`}>
+        <span id={id}>{title}</span>
+        <span id={`${id}-status`} role="tooltip">
+          Coming soon
+        </span>
+      </li>
+    );
+  })}
+</ul>
+<p class="next-step">
+  Try a <a href="/competencies#examples">shared-skill exercise</a> in your
+  field.
+</p>
+
+<style>
+  .planned-guides {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .planned-guides li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.3rem;
+    background: var(--color-cream-dark);
+    color: var(--color-ink-light);
+    font-size: 0.875rem;
+    break-inside: avoid;
+  }
+  [role='tooltip'] {
+    border: 1px solid currentColor;
+    border-radius: 0.25rem;
+    padding: 0.1rem 0.4rem;
+    font-size: 0.75rem;
+  }
+  /* Keep the status in flow so revealing it never covers other content. */
+  @media screen and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+    li:not(:hover):not(:focus) [role='tooltip'] {
+      visibility: hidden;
+    }
+  }
+  .next-step {
+    margin-top: 0.75rem;
+    color: var(--color-ink-light);
+    font-size: 0.875rem;
+  }
+  .next-step a {
+    color: var(--color-terracotta);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>

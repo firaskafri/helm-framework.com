@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import { loadDocs } from '../lib/content';
 import Guide from '../layouts/Guide.astro';
+import MovedGuideSections from '../components/MovedGuideSections.astro';
 
 export async function getStaticPaths() {
   const docs = await loadDocs();
@@ -25,5 +26,8 @@ const { Content, headings } = await render(doc);
   createdAt={doc.data.createdAt}
   lastModified={doc.data.lastModified}
 >
+  {(doc.id === 'practitioners' || doc.id === 'leadership') && (
+    <MovedGuideSections guide={doc.id} />
+  )}
   <Content />
 </Guide>

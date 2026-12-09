@@ -280,7 +280,7 @@ export const EVIDENCE_CLAIMS: EvidenceClaim[] = [
     title: 'Five-component agent anatomy',
     label: 'proposed',
     kind: 'definition',
-    targets: ['/practitioners#agent-anatomy'],
+    targets: ['/software-technology#agent-anatomy'],
     sources: [anthropic, openai],
     finding:
       'A HELM teaching taxonomy. “Every agent” and “five core components” are not established universal requirements. Model names are examples, not evaluated recommendations.',
@@ -291,7 +291,7 @@ export const EVIDENCE_CLAIMS: EvidenceClaim[] = [
     title: 'Workflows versus agents',
     label: 'externally-supported',
     kind: 'definition',
-    targets: ['/practitioners#workflows-vs-agents'],
+    targets: ['/software-technology#workflows-vs-agents'],
     sources: [anthropic],
     finding:
       'Anthropic explicitly distinguishes predefined code paths from model-directed processes. The claim it was “first articulated” there and every cost/predictability comparison are not established by this source review.',
@@ -302,7 +302,7 @@ export const EVIDENCE_CLAIMS: EvidenceClaim[] = [
     title: 'Tool types and risk labels',
     label: 'proposed',
     kind: 'recommendation',
-    targets: ['/practitioners#tool-types'],
+    targets: ['/software-technology#tool-types'],
     sources: [openai],
     finding:
       'Classification and risk assignments are proposed guidance. Read-only access can expose sensitive information; the blanket low-risk wording is pending correction.',
@@ -313,7 +313,7 @@ export const EVIDENCE_CLAIMS: EvidenceClaim[] = [
     title: 'Eight composition patterns and selection guide',
     label: 'proposed',
     kind: 'recommendation',
-    targets: ['/practitioners#composition-patterns'],
+    targets: ['/software-technology#composition-patterns'],
     sources: [anthropic, openai],
     finding:
       'The providers describe related patterns. HELM’s eight-pattern set and simplest-to-most-complex ordering are a synthesis, not a validated universal ordering.',
@@ -347,7 +347,11 @@ export const EVIDENCE_CLAIMS: EvidenceClaim[] = [
     title: 'Five-level maturity model',
     label: 'proposed',
     kind: 'recommendation',
-    targets: ['/practitioners#maturity-model', '/leadership#maturity-model'],
+    targets: [
+      '/practitioners#maturity-model',
+      '/leadership#maturity-model',
+      '/software-technology#maturity-model',
+    ],
     sources: [eledath],
     finding:
       'HELM adapts eight individual-practice levels into five team levels. The resulting dimensions, thresholds and failure modes have not been validated as a maturity instrument.',
@@ -358,7 +362,7 @@ export const EVIDENCE_CLAIMS: EvidenceClaim[] = [
     title: 'Vertical pods and six organizational shifts',
     label: 'proposed',
     kind: 'recommendation',
-    targets: ['/leadership#organizational-model'],
+    targets: ['/software-technology#organizational-model'],
     sources: [chrono, mckinsey],
     finding:
       'Proposed organizational guidance. Existing roles, cross-functional work and workflow constraints require context; an agent does not by itself establish a need to reorganize.',
@@ -370,8 +374,8 @@ export const EVIDENCE_CLAIMS: EvidenceClaim[] = [
     label: 'proposed',
     kind: 'recommendation',
     targets: [
-      '/leadership#roles-with-explicit-authority',
-      '/leadership#scaling-path',
+      '/software-technology#roles-with-explicit-authority',
+      '/software-technology#scaling-path',
     ],
     sources: [chrono],
     finding:
@@ -383,7 +387,10 @@ export const EVIDENCE_CLAIMS: EvidenceClaim[] = [
     title: 'Decision Rights Matrix',
     label: 'proposed',
     kind: 'recommendation',
-    targets: ['/leadership#decision-rights-matrix'],
+    targets: [
+      '/leadership#decision-rights-matrix',
+      '/software-technology#decision-rights-matrix',
+    ],
     sources: [chrono],
     finding:
       'The matrix is a proposed governance tool. Paired owners conflict with the surrounding single-owner rule; the accountable-owner/approval distinction requires a versioned correction.',
@@ -394,7 +401,7 @@ export const EVIDENCE_CLAIMS: EvidenceClaim[] = [
     title: '180-day adoption roadmap',
     label: 'illustrative',
     kind: 'example',
-    targets: ['/leadership#adoption-roadmap'],
+    targets: ['/software-technology#adoption-roadmap'],
     sources: [],
     finding:
       'The days, task counts, review percentages and exit criteria are proposed planning targets. They are not a measured time-to-adoption benchmark or validated safety thresholds.',
@@ -404,7 +411,7 @@ export const EVIDENCE_CLAIMS: EvidenceClaim[] = [
     title: 'KPI dashboard and success formula',
     label: 'proposed',
     kind: 'recommendation',
-    targets: ['/leadership#kpi-dashboard'],
+    targets: ['/software-technology#kpi-dashboard'],
     sources: [],
     finding:
       'HELM’s metric definitions, directions and formula are recommendations, not validated causal indicators. Review rejection and coverage require contextual interpretation; no increase/decrease target establishes individual performance.',
@@ -415,7 +422,7 @@ export const EVIDENCE_CLAIMS: EvidenceClaim[] = [
     title: 'Six failure modes and mitigations',
     label: 'proposed',
     kind: 'recommendation',
-    targets: ['/leadership#six-failure-modes'],
+    targets: ['/software-technology#six-failure-modes'],
     sources: [],
     finding:
       'Diagnostic hypotheses and example symptoms, including 3x delivery speed. No prevalence, causal certainty or measured effectiveness is established.',

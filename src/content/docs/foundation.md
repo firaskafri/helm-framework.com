@@ -8,7 +8,7 @@ audience: 'everyone'
 publicationStatus: 'published'
 frameworkVersion: '1.0.1'
 createdAt: '2026-04-01'
-lastModified: '2026-09-17'
+lastModified: '2026-12-09'
 evidenceReferences:
   - 'https://www.anthropic.com/engineering/building-effective-agents'
   - 'https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents'
@@ -129,4 +129,4 @@ These six principles are the foundation. The rest of HELM puts them to work:
 
 - **[Practitioner Guide](/practitioners)** — Choose tasks, set limits, check results, and learn from the work.
 - **[Leadership Guide](/leadership)** — Agree responsibilities, support learning, and review team results.
-- **[Role Guides](/roles)** — Discuss how responsibilities and skills may change in your role.
+- **[Software & Technology](/software-technology)** — See how engineering, product, and design teams apply HELM, or [find a guide for your role](/roles).

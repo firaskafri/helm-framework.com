@@ -5,7 +5,7 @@
   },
   "/": {
     "audience": "Business leaders, founders, operations and HR teams, and practitioners new to HELM",
-    "purpose": "Understand who does the work, who decides, and who remains responsible when using agents; explore the six principles and a short proposal example; choose practitioner, leadership, role, or shared-skill guidance; find optional AI transformation support at Leapward and understand its relationship to HELM’s creator."
+    "purpose": "Understand who does the work, who decides, and who remains responsible when using agents; explore the six principles and a short proposal example; choose a shared guide or an available Software & Technology role guide; find optional AI transformation support at Leapward and understand its relationship to HELM’s creator."
   },
   "/foundation": {
     "audience": "Everyone using HELM",
@@ -13,11 +13,15 @@
   },
   "/practitioners": {
     "audience": "People doing AI-assisted work",
-    "purpose": "Choose tasks, set limits, check results, and learn from the work."
+    "purpose": "Use the proposal example to choose a task, set limits, check results and decide whether agent assistance is worth keeping."
   },
   "/leadership": {
     "audience": "Team leaders",
-    "purpose": "Agree responsibilities, support learning, and review team results."
+    "purpose": "Agree who decides and whose approval is required, support learning, and review team results."
+  },
+  "/software-technology": {
+    "audience": "Engineering, product and design teams applying HELM to software work",
+    "purpose": "Choose how to build and check an agent workflow and decide who owns the technical and product decisions."
   },
   "/competencies": {
     "audience": "People doing AI-assisted work across content, engineering, sales and account management",
@@ -25,7 +29,7 @@
   },
   "/roles": {
     "audience": "Team members and people managers",
-    "purpose": "Find guidance for discussing responsibilities and skills."
+    "purpose": "Find available Software & Technology role guides for discussing responsibilities and skills, or use shared guidance if your role has no guide yet."
   },
   "/roles/software-engineer": {
     "audience": "Software engineers",

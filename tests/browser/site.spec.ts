@@ -143,25 +143,26 @@ test('no JavaScript: mobile navigation and all substantive panels remain availab
     .getByRole('link', { name: 'Practitioners', exact: true })
     .filter({ visible: true })
     .click();
+  const softwareLink = page
+    .locator('article a[href^="/software-technology"]')
+    .filter({ visible: true })
+    .first();
+  await softwareLink.click();
+  await expect(page).toHaveURL(/\/software-technology(?:[#/]|$)/);
   for (const selector of [
     '.ps-panel',
     '.ms-panel',
     '.ol-panel',
     '.tm-detail',
     '.gs-detail-wrap',
-  ]) {
-    for (const panel of await page.locator(selector).all())
-      await expect(panel).toBeVisible();
-  }
-  await page.goto('http://127.0.0.1:4322/leadership');
-  for (const selector of [
     '.at-panel',
     '.kd-panel',
     '.fd-content-wrap',
     '.os-shift-card',
   ]) {
-    for (const panel of await page.locator(selector).all())
-      await expect(panel).toBeVisible();
+    const panels = await page.locator(selector).all();
+    expect(panels.length).toBeGreaterThan(0);
+    for (const panel of panels) await expect(panel).toBeVisible();
   }
   await page.goto('http://127.0.0.1:4322/roles/competency-map');
   for (const panel of await page.locator('.ce-role').all())
@@ -172,7 +173,7 @@ test('no JavaScript: mobile navigation and all substantive panels remain availab
 test('tabs, matrix, accordions and deep links work by keyboard', async ({
   page,
 }) => {
-  await page.goto('/practitioners');
+  await page.goto('/software-technology');
   for (const selector of ['.ps-wrap', '.ms-wrap', '.ol-wrap']) {
     const wrap = page.locator(selector);
     const tabs = wrap.getByRole('tab');
@@ -193,10 +194,35 @@ test('tabs, matrix, accordions and deep links work by keyboard', async ({
   await page.keyboard.press('Enter');
   await expect(guard).toHaveAttribute('aria-expanded', 'true');
   const target = await page.locator('.ps-panel').last().getAttribute('id');
-  await page.goto(`/practitioners#${target}`);
+  await page.goto(`/software-technology#${target}`);
   await expect(page.locator('.ps-panel').last()).toBeVisible();
   await page.goto('/roles/competency-map#product-designer');
   await expect(page.locator('#product-designer')).toBeVisible();
+});
+
+test('bookmarks to specialist examples still work without JavaScript', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    reducedMotion: 'reduce',
+  });
+  try {
+    const page = await context.newPage();
+    for (const [guide, id] of [
+      ['practitioners', 'routing'],
+      ['leadership', 'ai-architect'],
+    ]) {
+      await page.goto(`/${guide}#${id}`);
+      const link = page.locator('.moved-sections a:visible');
+      await expect(link).toHaveCount(1);
+      await expect(link).toHaveAttribute('href', `/software-technology#${id}`);
+      await link.click();
+      await expect(page.locator(`#${id}`)).toBeVisible();
+    }
+  } finally {
+    await context.close();
+  }
 });
 
 test('both tables of contents track the active heading', async ({ page }) => {
@@ -218,7 +244,7 @@ test('both tables of contents track the active heading', async ({ page }) => {
 
 test('reduced motion and print preserve content', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/practitioners');
+  await page.goto('/software-technology');
   await expect(page.locator('.ms-node').first()).toHaveCSS(
     'animation-name',
     'none',
@@ -279,11 +305,7 @@ test('all interactive states pass accessibility checks', async ({
 }, testInfo) => {
   test.skip(testInfo.project.name !== 'chromium');
   test.setTimeout(240000);
-  for (const route of [
-    '/practitioners',
-    '/leadership',
-    '/roles/competency-map',
-  ]) {
+  for (const route of ['/software-technology', '/roles/competency-map']) {
     await page.goto(route);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     for (const control of await page

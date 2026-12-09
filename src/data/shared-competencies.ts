@@ -200,7 +200,7 @@ export const COMPETENCY_EXAMPLE_THEMES = [
           'Compare suitable options, including a smaller package or acknowledging a poor fit. Base the recommendation on the customer’s need and what can actually be delivered.',
         ],
         practice:
-          'Compare two feasible offers for one opportunity. Explain why one fits better and what new information would change your recommendation.',
+          'Before reading the agent’s proposal, use your call notes to compare two offers. Which would you recommend, and what did the customer say that led you there? Then read the draft. If it suggests a different offer, check the reason against your notes. What, if anything, would change your choice?',
       },
       communication: {
         steps: [

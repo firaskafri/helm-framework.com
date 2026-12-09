@@ -7,7 +7,7 @@ order: 7
 publicationStatus: 'published'
 frameworkVersion: '1.0.1'
 createdAt: '2026-04-01'
-lastModified: '2026-09-17'
+lastModified: '2026-12-09'
 evidenceReferences: []
 category: 'product'
 evolved_from: ['Product Manager', 'Product Owner', 'Business Analyst']
@@ -61,9 +61,9 @@ day_in_life: |
 
   For the next task, you include an example of the user’s goal and the confusing case. You review the result with the team, check what users do with it and update the brief where assumptions proved wrong.
 helm_connection: |
-  The [Product Manager](/leadership#product-manager) responsibilities contribute to **Plan** and **Verify** in the [operating loop](/practitioners#the-plan-execute-verify-ship-learn-cycle). Use the [Decision Rights Matrix](/leadership#decision-rights-matrix) to agree who owns priorities, requirements and release decisions.
+  The [Product Manager](/software-technology#product-manager) responsibilities contribute to **Plan** and **Verify** in the [operating loop](/software-technology#the-plan-execute-verify-ship-learn-cycle). Use the [Decision Rights Matrix](/software-technology#decision-rights-matrix) to agree who owns priorities, requirements and release decisions.
 
-  [Velocity Without Direction](/leadership#failure-mode-6-velocity-without-direction) and the [Product Outcome KPIs](/leadership#product-outcome-kpis) help frame questions about results. [Principle 2](/foundation#principle-2-redesign-dont-automate) asks the team to reconsider the work before adding agent steps.
+  [Velocity Without Direction](/software-technology#failure-mode-6-velocity-without-direction) and the [Product Outcome KPIs](/software-technology#product-outcome-kpis) help frame questions about results. [Principle 2](/foundation#principle-2-redesign-dont-automate) asks the team to reconsider the work before adding agent steps.
 ---
 
 <span id="the-shift"></span>

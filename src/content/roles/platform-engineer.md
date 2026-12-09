@@ -7,7 +7,7 @@ order: 6
 publicationStatus: 'published'
 frameworkVersion: '1.0.1'
 createdAt: '2026-04-01'
-lastModified: '2026-09-17'
+lastModified: '2026-12-09'
 evidenceReferences: []
 category: 'engineering'
 evolved_from:
@@ -61,9 +61,9 @@ day_in_life: |
 
   Another workflow is expensive to run. You compare a smaller model on representative tasks before changing its routing. With the people reviewing its outputs, you check whether the cheaper option meets the same requirements.
 helm_connection: |
-  The [Platform Engineer](/leadership#platform-engineer) responsibilities support [Layer 5: Governance](/practitioners#layer-5-governance). Use [Phase 4: Scale](/leadership#phase-4-scale-days-91-180) to review shared infrastructure and support before expanding to more teams.
+  The [Platform Engineer](/software-technology#platform-engineer) responsibilities support [Layer 5: Governance](/software-technology#layer-5-governance). Use [Phase 4: Scale](/software-technology#phase-4-scale-days-91-180) to review shared infrastructure and support before expanding to more teams.
 
-  The [KPI Dashboard](/leadership#kpi-dashboard) helps organize cost and usage information. Agree how those measures will guide decisions about the platform.
+  The [KPI Dashboard](/software-technology#kpi-dashboard) helps organize cost and usage information. Agree how those measures will guide decisions about the platform.
 ---
 
 <span id="the-shift"></span>

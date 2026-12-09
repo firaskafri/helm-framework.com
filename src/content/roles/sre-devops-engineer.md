@@ -7,7 +7,7 @@ order: 4
 publicationStatus: 'published'
 frameworkVersion: '1.0.1'
 createdAt: '2026-04-01'
-lastModified: '2026-09-17'
+lastModified: '2026-12-09'
 evidenceReferences: []
 category: 'engineering'
 evolved_from:
@@ -60,9 +60,9 @@ day_in_life: |
 
   Later, you review an incident caused by a migration that failed on production data. You work with engineering on the fix, recovery steps and a test for the missing case, then update the runbook.
 helm_connection: |
-  The [AI Reliability Engineer](/leadership#ai-reliability-engineer) responsibilities connect to the [Guardrail Stack](/practitioners#the-guardrail-stack). Use the [Decision Rights Matrix](/leadership#decision-rights-matrix) to agree who can approve access, accept risk and decide on recovery.
+  The [AI Reliability Engineer](/software-technology#ai-reliability-engineer) responsibilities connect to the [Guardrail Stack](/software-technology#the-guardrail-stack). Use the [Decision Rights Matrix](/software-technology#decision-rights-matrix) to agree who can approve access, accept risk and decide on recovery.
 
-  [Silent Quality Drift](/leadership#failure-mode-3-silent-quality-drift) and [Governance Gap](/leadership#failure-mode-5-governance-gap) describe problems to investigate. [Principle 4](/foundation#principle-4-guardrails-are-non-negotiable) asks teams to put appropriate limits and checks in place before expanding agent use.
+  [Silent Quality Drift](/software-technology#failure-mode-3-silent-quality-drift) and [Governance Gap](/software-technology#failure-mode-5-governance-gap) describe problems to investigate. [Principle 4](/foundation#principle-4-guardrails-are-non-negotiable) asks teams to put appropriate limits and checks in place before expanding agent use.
 ---
 
 <span id="the-shift"></span>

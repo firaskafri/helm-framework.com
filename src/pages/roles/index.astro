@@ -1,5 +1,5 @@
 ---
-import { SITE_NAME, SITE_UPDATED_AT } from '../../data/site';
+import { ROLE_INDEX_UPDATED_AT, SITE_NAME } from '../../data/site';
 import PublicationInfo from '../../components/PublicationInfo.astro';
 import { loadRoles } from '../../lib/content';
 import { resolveSiteOrigin } from '../../lib/resolveSiteOrigin';
@@ -8,13 +8,16 @@ import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
 import ArrowIcon from '../../components/ArrowIcon.astro';
 import RoleCard from '../../components/RoleCard.astro';
+import PlannedRoleGuides from '../../components/PlannedRoleGuides.astro';
 import Footer from '../../components/Footer.astro';
 import { SHARED_COMPETENCIES } from '../../data/shared-competencies';
 
 const roles = await loadRoles();
 const allSorted = [...roles].sort((a, b) => a.data.order - b.data.order);
-const engineering = allSorted.filter((r) => r.data.category === 'engineering');
-const product = allSorted.filter((r) => r.data.category === 'product');
+const roleGroups = [
+  { label: 'Engineering', category: 'engineering', accent: 'terracotta' },
+  { label: 'Product and design', category: 'product', accent: 'steel' },
+] as const;
 
 const mappings = allSorted.map((r) => ({
   from: r.data.title,
@@ -33,12 +36,13 @@ const rolesPageUrl = new URL(Astro.url.pathname, siteOrigin).href;
 
 const rolesPageTitle = 'Roles in AI-assisted work';
 const rolesPageDescription =
-  'Discuss responsibilities, review practices and skills for AI-assisted work across engineering, product and design.';
+  'Find Software & Technology role guides for engineering, product and design, or choose a shared-skill exercise to try in your field.';
+const lastModified = new Date(ROLE_INDEX_UPDATED_AT);
 
 const roleItemList = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: `${SITE_NAME} role guides`,
+  name: `${SITE_NAME} Software & Technology role guides`,
   numberOfItems: allSorted.length,
   itemListElement: allSorted.map((r, i) => ({
     '@type': 'ListItem',
@@ -59,12 +63,18 @@ const jsonLd = [
     url: rolesPageUrl,
     homeUrl,
     type: 'CollectionPage',
+    dateModified: lastModified,
   }),
   roleItemList,
 ];
 ---
 
-<Base title={rolesPageTitle} description={rolesPageDescription} jsonLd={jsonLd}>
+<Base
+  title={rolesPageTitle}
+  description={rolesPageDescription}
+  lastModified={lastModified}
+  jsonLd={jsonLd}
+>
   <Nav />
 
   <main id="main-content">
@@ -77,12 +87,70 @@ const jsonLd = [
           Roles in AI-assisted work
         </h1>
         <p class="text-xl md:text-2xl text-[var(--color-ink-light)] leading-relaxed max-w-2xl font-light">
-          Use these guides to discuss what people do, check and own as your team
-          works with AI agents.
+          The available role guides cover engineering, product and design. In
+          any field, you can use the{' '}
+          <a
+            class="text-[var(--color-terracotta)] underline"
+            href="/competencies"
+          >
+            shared skills
+          </a>{' '}
+          to practice reviewing an agent’s work.
         </p>
-        <PublicationInfo lastModified={new Date(SITE_UPDATED_AT)} />
+        <PublicationInfo lastModified={lastModified} />
       </div>
     </section>
+
+    <div class="max-w-6xl mx-auto px-6 pb-16 md:pb-20 grid lg:grid-cols-[minmax(0,2fr)_minmax(16rem,1fr)] gap-12">
+      <section aria-labelledby="software-technology">
+        <h2
+          id="software-technology"
+          class="font-[var(--font-serif)] text-2xl md:text-3xl font-semibold text-[var(--color-ink)]"
+        >
+          Software &amp; Technology
+        </h2>
+        <p class="text-[var(--color-ink-light)] mt-3 mb-8 max-w-2xl">
+          Choose a role below, or read how software teams design agents and
+          assign responsibilities in the{' '}
+          <a
+            href="/software-technology"
+            class="text-[var(--color-terracotta)] underline"
+          >
+            Software &amp; Technology guide
+          </a>
+          .
+        </p>
+        {roleGroups.map(({ label, category, accent }) => (
+          <div class="mt-8">
+            <h3 class="text-xs font-semibold uppercase tracking-widest text-[var(--color-ink-light)] mb-4">
+              {label}
+            </h3>
+            <div class="grid md:grid-cols-2 gap-4">
+              {allSorted
+                .filter((role) => role.data.category === category)
+                .map((role) => (
+                  <RoleCard
+                    id={role.id}
+                    title={role.data.title}
+                    subtitle={role.data.subtitle}
+                    maps_to={role.data.maps_to}
+                    accent={accent}
+                  />
+                ))}
+            </div>
+          </div>
+        ))}
+      </section>
+      <section aria-labelledby="planned-role-guides">
+        <h2
+          id="planned-role-guides"
+          class="font-[var(--font-serif)] text-2xl md:text-3xl font-semibold text-[var(--color-ink)] mb-4"
+        >
+          Planned role guides
+        </h2>
+        <PlannedRoleGuides />
+      </section>
+    </div>
 
     <section class="px-6 pb-16 md:pb-20">
       <div class="max-w-3xl mx-auto">
@@ -94,7 +162,7 @@ const jsonLd = [
             decides whether it is ready to use?
           </p>
           <p>
-            The roles below are starting points for that conversation. Adapt the
+            The role guides are starting points for that conversation. Adapt the
             responsibilities to your team’s work, workload and risk. Related
             responsibilities may sit with the same person.
           </p>
@@ -282,53 +350,6 @@ const jsonLd = [
               </p>
             </article>
           ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="px-6 pb-20">
-      <div class="max-w-5xl mx-auto">
-        <div class="mb-10">
-          <p class="text-[var(--color-terracotta)] font-medium text-sm tracking-widest uppercase mb-2">
-            Role guides
-          </p>
-          <h2 class="font-[var(--font-serif)] text-2xl md:text-3xl font-semibold text-[var(--color-ink)]">
-            Explore each role
-          </h2>
-        </div>
-
-        <div class="mb-12">
-          <h3 class="text-xs font-semibold uppercase tracking-widest text-[var(--color-terracotta)] mb-5">
-            Engineering
-          </h3>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {engineering.map((role) => (
-              <RoleCard
-                id={role.id}
-                title={role.data.title}
-                subtitle={role.data.subtitle}
-                maps_to={role.data.maps_to}
-                accent="terracotta"
-              />
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <h3 class="text-xs font-semibold uppercase tracking-widest text-[var(--color-steel)] mb-5">
-            Product
-          </h3>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {product.map((role) => (
-              <RoleCard
-                id={role.id}
-                title={role.data.title}
-                subtitle={role.data.subtitle}
-                maps_to={role.data.maps_to}
-                accent="steel"
-              />
-            ))}
-          </div>
         </div>
       </div>
     </section>

@@ -7,7 +7,7 @@ order: 5
 publicationStatus: 'published'
 frameworkVersion: '1.0.1'
 createdAt: '2026-04-01'
-lastModified: '2026-09-17'
+lastModified: '2026-12-09'
 evidenceReferences: []
 category: 'product'
 evolved_from: ['QA Engineer', 'SDET', 'QA Lead', 'Test Engineer']
@@ -64,9 +64,9 @@ day_in_life: |
 
   **Product review:** A walkthrough reveals an unclear error message and a keyboard trap. You describe the user impact, agree fixes and add checks before release. The team reviews what both kinds of testing missed.
 helm_connection: |
-  The [Evaluation Lead](/leadership#evaluation-lead) and [QA Engineer](/leadership#qa-engineer) responsibilities contribute to [Layer 2: Quality](/practitioners#layer-2-quality-guardrails) and the [Verify](/practitioners#verify) phase. Agree how your team covers both kinds of review.
+  The [Evaluation Lead](/software-technology#evaluation-lead) and [QA Engineer](/software-technology#qa-engineer) responsibilities contribute to [Layer 2: Quality](/software-technology#layer-2-quality-guardrails) and the [Verify](/software-technology#verify) phase. Agree how your team covers both kinds of review.
 
-  Use [Silent Quality Drift](/leadership#failure-mode-3-silent-quality-drift) and the [KPI Dashboard](/leadership#kpi-dashboard) to investigate cases where test results and user experience disagree.
+  Use [Silent Quality Drift](/software-technology#failure-mode-3-silent-quality-drift) and the [KPI Dashboard](/software-technology#kpi-dashboard) to investigate cases where test results and user experience disagree.
 ---
 
 <span id="the-shift"></span>

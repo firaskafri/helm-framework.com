@@ -6,6 +6,38 @@ What has changed in HELM’s guidance and resources, why it matters for your tea
 
 Browse [the latest updates](https://helmframework.com/updates) or [subscribe to published updates via RSS](https://helmframework.com/updates/rss.xml).
 
+## 2026-12-09 — Use HELM in your field
+
+[Use HELM in your field](https://helmframework.com/updates#guides-for-your-work) · Published 2026-12-09.
+
+Start with the shared guides to decide what to delegate and who checks the work. For software and technology teams, there’s a separate guide to agent design and team responsibilities.
+
+### Choose the guidance you need
+
+- Use a task from your own week to agree what an agent may do, when it should stop, and who makes the final decision. You can do this even if there’s no guide for your role. [Try the Practitioner Guide](https://helmframework.com/practitioners) · [Agree responsibilities with your team](https://helmframework.com/leadership)
+- Software & Technology is the first detailed application of HELM. Use it to compare agent designs and discuss responsibilities in engineering, product, and design. [Apply HELM to software work](https://helmframework.com/software-technology) · [Find your role guide](https://helmframework.com/roles)
+
+## 2026-12-09 — Practice judgment before reading the draft
+
+[Practice judgment before reading the draft](https://helmframework.com/updates#judgment-before-the-draft) · Published 2026-12-09.
+
+When an agent drafts a proposal, keep a chance for people to practice choosing an offer and spotting a promise that needs checking.
+
+### Try it on your next customer proposal
+
+- The Leadership Guide asks what colleagues used to learn by drafting proposals. In Sales → Judgment, try choosing between two offers from your call notes before reading the agent’s recommendation. [Plan a trial with your team](https://helmframework.com/leadership#adoption-roadmap) · [Try the sales exercise](https://helmframework.com/competencies#sales-judgment)
+
+## 2026-12-09 — Try HELM on one task
+
+[Try HELM on one task](https://helmframework.com/updates#one-task-clear-decisions) · Published 2026-12-09.
+
+Follow a customer proposal from brief to sign-off, then use the same questions to decide what an agent may do on your next task.
+
+### Choose what to delegate and who decides
+
+- The Practitioner Guide opens with a proposal the agent can draft but cannot send. Compare accuracy and time spent drafting, checking and correcting before you decide whether to keep using it. [Follow the proposal](https://helmframework.com/practitioners#the-operating-loop) · [Decide when draft-only access is enough](https://helmframework.com/practitioners#maturity-model)
+- A release example distinguishes the person who decides from the people who advise or must approve. See what happens when an approval is withheld. [Agree who makes the release decision](https://helmframework.com/leadership#decision-rights-matrix)
+
 ## 2026-11-18 — Help applying HELM
 
 [Help applying HELM](https://helmframework.com/updates#applying-helm-support) · Published 2026-11-18.

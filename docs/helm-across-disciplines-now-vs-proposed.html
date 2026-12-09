@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HELM across disciplines: now vs. proposed</title>
+    <style>
+      :root {
+        font:
+          100%/1.55 system-ui,
+          sans-serif;
+        color: #202e2a;
+        background: #faf9f6;
+      }
+      body {
+        max-width: 66rem;
+        margin: auto;
+        padding: 2rem clamp(1rem, 4vw, 3rem);
+      }
+      h1,
+      h2 {
+        font-family: Georgia, serif;
+        line-height: 1.2;
+      }
+      h1 {
+        font-size: clamp(2rem, 5vw, 3.3rem);
+      }
+      h3 {
+        margin: 0;
+        font-size: 1rem;
+      }
+      header > p,
+      section > p {
+        max-width: 75ch;
+      }
+      section {
+        margin-top: 2rem;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+      .pair > div {
+        padding: 1rem;
+        border: 1px solid #c5cdc6;
+        background: #fff;
+      }
+      .pair > div + div {
+        background: #eff5ee;
+      }
+      .pair p:last-child {
+        margin-bottom: 0;
+      }
+      blockquote {
+        margin: 0.75rem 0 0;
+        padding-left: 0.8rem;
+        border-left: 3px solid #788a7c;
+      }
+      li + li {
+        margin-top: 0.5rem;
+      }
+      .planned-guides {
+        list-style: none;
+        padding: 0;
+      }
+      .planned-guides li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.3rem;
+        background: #e0e4e1;
+        color: #404a43;
+      }
+      .planned-guides li:focus-visible {
+        outline: 2px solid #365b49;
+        outline-offset: 2px;
+      }
+      .planned-guides [role='tooltip'] {
+        background: #38443c;
+        color: white;
+        padding: 0.15rem 0.5rem;
+        border-radius: 0.25rem;
+        font-size: 0.85rem;
+      }
+      @media screen and (hover: hover) and (pointer: fine) {
+        .planned-guides li:not(:hover):not(:focus) [role='tooltip'] {
+          visibility: hidden;
+        }
+      }
+      @media (max-width: 42rem) {
+        .pair {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media print {
+        body {
+          padding: 0;
+        }
+        .pair {
+          break-inside: avoid;
+        }
+        h2 {
+          break-after: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p>Editorial proposal for review · 9 December 2026</p>
+      <h1>HELM across disciplines: now vs. proposed</h1>
+      <p>
+        <strong>Recommendation:</strong> Keep one HELM framework. Make the
+        shared guides useful to someone whose field has no role guide yet.
+        Present Software &amp; Technology as the first detailed application,
+        with engineering, product, and design guidance together.
+      </p>
+      <p>
+        <strong>What stays:</strong> The six principles, the five shared skills
+        (Judgment, Communication, Evaluation, Ownership, and Learning), and the
+        responsibility people have for decisions and results. The changes below
+        are proposed, not implemented.
+      </p>
+    </header>
+    <main>
+      <section>
+        <h2>1. What a new reader sees on the homepage</h2>
+        <div class="pair">
+          <div>
+            <h3>Now</h3>
+            <blockquote>
+              A practical framework for deciding how people and AI agents work
+              together.
+            </blockquote>
+          </div>
+          <div>
+            <h3>Keep the opening as written</h3>
+            <p>
+              The headline already works for an engineer or a sales lead. Keep
+              the sales proposal example: the agent drafts it, and the sales
+              lead decides whether to send it. That shows how HELM applies
+              outside technology without adding anything to the headline.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h2>2. Where the role guides belong</h2>
+        <div class="pair">
+          <div>
+            <h3>Now</h3>
+            <p>
+              “Find your role” offers two groups: Engineering and Product. A
+              sales lead who recognizes the proposal example just above may
+              still wonder which guide to use.
+            </p>
+          </div>
+          <div>
+            <h3>Proposed: keep “Find your role”</h3>
+            <h4>Software &amp; Technology</h4>
+            <p>
+              Start with a role guide:
+              <a href="https://helmframework.com/roles/software-engineer"
+                >Software Engineer</a
+              >,
+              <a href="https://helmframework.com/roles/product-manager"
+                >Product Manager</a
+              >, or
+              <a href="https://helmframework.com/roles/product-designer"
+                >Product Designer</a
+              >.
+              <a href="https://helmframework.com/roles"
+                >See all available role guides.</a
+              >
+            </p>
+            <h4>Planned role guides</h4>
+            <ul
+              class="planned-guides"
+              role="list"
+              aria-label="Planned role guides"
+            >
+              <li tabindex="0" aria-describedby="sales-status">
+                Sales <span role="tooltip" id="sales-status">Coming soon</span>
+              </li>
+              <li tabindex="0" aria-describedby="accounts-status">
+                Account Management
+                <span role="tooltip" id="accounts-status">Coming soon</span>
+              </li>
+              <li tabindex="0" aria-describedby="content-status">
+                Content Writing
+                <span role="tooltip" id="content-status">Coming soon</span>
+              </li>
+            </ul>
+            <p>
+              Try a
+              <a href="https://helmframework.com/competencies"
+                >shared-skill exercise</a
+              >
+              in your field.
+            </p>
+          </div>
+        </div>
+        <p>
+          The shaded entries illustrate the design. No new discipline is part of
+          this proposal. Use “Coming soon” on the site only once a guide is
+          confirmed.
+        </p>
+      </section>
+      <section>
+        <h2>3. What belongs in the two shared guides</h2>
+        <div class="pair">
+          <div>
+            <h3>Practitioner Guide · now</h3>
+            <p>
+              The guide opens with an agent drafting a customer proposal, then
+              shows the same steps in software. Later, “Agent Architecture
+              Patterns” explains how to build agents, including eight ways to
+              arrange them.
+            </p>
+          </div>
+          <div>
+            <h3>Practitioner Guide · proposed</h3>
+            <p>
+              Keep the proposal and the short software example. Teach readers to
+              choose one task, set limits, check the result, and decide whether
+              to use it. Link to Software &amp; Technology for agent design and
+              architecture.
+            </p>
+          </div>
+        </div>
+        <div class="pair" style="margin-top: 1rem">
+          <div>
+            <h3>Leadership Guide · now</h3>
+            <p>
+              “These nine roles describe responsibilities to assign.” The list
+              includes AI Architect and Platform Engineer. Although one person
+              can cover several responsibilities, the list can read like a
+              staffing recommendation for every team.
+            </p>
+          </div>
+          <div>
+            <h3>Leadership Guide · proposed</h3>
+            <p>
+              Start with a decision any team faces: “Who checks the work, whose
+              approval is needed, and who decides whether it goes ahead?” Keep
+              guidance on handoffs and team learning. Move the nine specialist
+              role descriptions to Software &amp; Technology as one example of
+              how to assign those responsibilities.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h2>Decision for this review</h2>
+        <p>
+          I’d start with the “Find your role” section, the role index, and the
+          two shared guides. Give the revised Practitioner Guide to someone
+          whose field has no role guide. Can they take a task from their own
+          week and explain what the agent may do, when it must stop, who checks
+          the work, and who decides? If they need to translate a software
+          example before they can answer, revise the shared guide first.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

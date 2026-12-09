@@ -55,15 +55,21 @@ test('published pages expose readable guidance and local fonts without JavaScrip
   expect(markdown.headers()['content-type']).toContain('text/markdown');
   const text = await markdown.text();
   expect(text).toContain('Source: https://helmframework.com/practitioners');
-  expect(text).toContain('## Agent Architecture Patterns');
-  expect(text).toContain('#### Decentralized Handoff');
-  expect(text).toContain('Products combine these parts differently.');
+  expect(text).toContain('drafting a customer proposal');
+  expect(text).toContain('/software-technology');
+  expect(text).not.toContain('#### Decentralized Handoff');
+  const software = await context.request.get('/software-technology/index.md');
+  expect(software.status()).toBe(200);
+  expect(await software.text()).toContain('#### Decentralized Handoff');
   expect(text).not.toContain('Table of contents');
   const index = await context.request.get('/llms.txt');
   expect(index.status()).toBe(200);
   expect(index.headers()['content-type']).toContain('text/plain');
   expect(await index.text()).toContain(
     `https://helmframework.com${markdownPath}`,
+  );
+  expect(await index.text()).toContain(
+    'https://helmframework.com/software-technology/index.md',
   );
   const imageUrl = await page
     .locator('meta[property="og:image"]')

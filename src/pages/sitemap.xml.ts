@@ -1,5 +1,11 @@
 import type { APIRoute } from 'astro';
-import { SITE_ORIGIN, SITE_UPDATED_AT, REFERENCE_LINKS } from '../data/site';
+import {
+  SITE_ORIGIN,
+  SITE_UPDATED_AT,
+  ROLE_INDEX_UPDATED_AT,
+  SHARED_SKILLS_UPDATED_AT,
+  REFERENCE_LINKS,
+} from '../data/site';
 import { loadDocs, loadRoles } from '../lib/content';
 import { UPDATES_LAST_MODIFIED } from '../data/updates';
 
@@ -21,7 +27,11 @@ export const GET: APIRoute = async ({ site }) => {
         ? UPDATES_LAST_MODIFIED
         : path === '/' && UPDATES_LAST_MODIFIED > SITE_UPDATED_AT
           ? UPDATES_LAST_MODIFIED
-          : SITE_UPDATED_AT,
+          : path === '/roles'
+            ? ROLE_INDEX_UPDATED_AT
+            : path === '/competencies'
+              ? SHARED_SKILLS_UPDATED_AT
+              : SITE_UPDATED_AT,
   }));
   const docPaths = docs.map((d) => ({
     path: `/${d.id}`,

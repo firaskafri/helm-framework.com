@@ -4,7 +4,7 @@ import { SITE_FULL_NAME, SITE_NAME, SITE_ORIGIN } from '../data/site';
 import { loadDocs, loadRoles } from '../lib/content';
 
 const RSS_TITLE = `${SITE_NAME} — guides and roles`;
-const RSS_DESCRIPTION = `${SITE_FULL_NAME}: foundation, practitioner and leadership guides, and AI-era role definitions.`;
+const RSS_DESCRIPTION = `${SITE_FULL_NAME}: shared guidance for practitioners and leaders, with software and technology examples and role guides.`;
 
 export const GET: APIRoute = async (context) => {
   const site = context.site?.href ?? `${SITE_ORIGIN}/`;

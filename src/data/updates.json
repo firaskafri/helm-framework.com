@@ -1,5 +1,114 @@
 [
   {
+    "id": "judgment-before-the-draft",
+    "kind": "update",
+    "version": "1.0.1",
+    "status": "published",
+    "date": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "title": "Practice judgment before reading the draft",
+    "summary": "When an agent drafts a proposal, keep a chance for people to practice choosing an offer and spotting a promise that needs checking.",
+    "sections": [
+      {
+        "heading": "Try it on your next customer proposal",
+        "items": [
+          {
+            "text": "The Leadership Guide asks what colleagues used to learn by drafting proposals. In Sales → Judgment, try choosing between two offers from your call notes before reading the agent’s recommendation.",
+            "links": [
+              {
+                "label": "Plan a trial with your team",
+                "href": "/leadership#adoption-roadmap"
+              },
+              {
+                "label": "Try the sales exercise",
+                "href": "/competencies#sales-judgment"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guides-for-your-work",
+    "kind": "update",
+    "version": "1.0.1",
+    "status": "published",
+    "date": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "title": "Use HELM in your field",
+    "summary": "Start with the shared guides to decide what to delegate and who checks the work. For software and technology teams, there’s a separate guide to agent design and team responsibilities.",
+    "sections": [
+      {
+        "heading": "Choose the guidance you need",
+        "items": [
+          {
+            "text": "Use a task from your own week to agree what an agent may do, when it should stop, and who makes the final decision. You can do this even if there’s no guide for your role.",
+            "links": [
+              {
+                "label": "Try the Practitioner Guide",
+                "href": "/practitioners"
+              },
+              {
+                "label": "Agree responsibilities with your team",
+                "href": "/leadership"
+              }
+            ]
+          },
+          {
+            "text": "Software & Technology is the first detailed application of HELM. Use it to compare agent designs and discuss responsibilities in engineering, product, and design.",
+            "links": [
+              {
+                "label": "Apply HELM to software work",
+                "href": "/software-technology"
+              },
+              { "label": "Find your role guide", "href": "/roles" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "one-task-clear-decisions",
+    "kind": "update",
+    "version": "1.0.1",
+    "status": "published",
+    "date": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "title": "Try HELM on one task",
+    "summary": "Follow a customer proposal from brief to sign-off, then use the same questions to decide what an agent may do on your next task.",
+    "sections": [
+      {
+        "heading": "Choose what to delegate and who decides",
+        "items": [
+          {
+            "text": "The Practitioner Guide opens with a proposal the agent can draft but cannot send. Compare accuracy and time spent drafting, checking and correcting before you decide whether to keep using it.",
+            "links": [
+              {
+                "label": "Follow the proposal",
+                "href": "/practitioners#the-operating-loop"
+              },
+              {
+                "label": "Decide when draft-only access is enough",
+                "href": "/practitioners#maturity-model"
+              }
+            ]
+          },
+          {
+            "text": "A release example distinguishes the person who decides from the people who advise or must approve. See what happens when an approval is withheld.",
+            "links": [
+              {
+                "label": "Agree who makes the release decision",
+                "href": "/leadership#decision-rights-matrix"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "applying-helm-support",
     "kind": "update",
     "version": "1.0.1",

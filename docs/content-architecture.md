@@ -12,14 +12,13 @@ This document maps each framework domain to its canonical repository source. Com
 
 ## Guide Records and Principles
 
-- Guide publication metadata and narrative: `src/content/docs/foundation.md`, `src/content/docs/practitioners.mdx`, and `src/content/docs/leadership.mdx`.
-- Guide entry IDs and routes: `foundation` at `/foundation`, `practitioners` at `/practitioners`, and `leadership` at `/leadership`.
+- Each entry in `src/content/docs/` owns its publication metadata and narrative. The shared pages are `/foundation`, `/practitioners`, and `/leadership`. `/software-technology` is the first detailed application; it is not a prerequisite for using the shared guides.
 - Foundational principles: the `principles` frontmatter array in `src/content/docs/foundation.md`.
 - Principle anchors: `principle-1-simplicity-first` through `principle-6-team-wide-adoption-over-individual-mastery`.
 
 ## Practitioner Models
 
-`src/data/practitioners.ts` owns the following structured domains. `src/content/docs/practitioners.mdx` owns their introductions and page placement.
+`src/data/practitioners.ts` owns the following structured domains. The Practitioner and Software & Technology guides own their introductions and page placement.
 
 - Composition patterns and the pattern-selection rule: `COMPOSITION_PATTERNS` and `COMPOSITION_RULE`.
 - Pattern decision tree: `PATTERN_DECISION_TREE`.
@@ -30,14 +29,14 @@ This document maps each framework domain to its canonical repository source. Com
 
 ## Leadership Models
 
-`src/data/leadership.ts` owns the following structured domains. `src/content/docs/leadership.mdx` owns their introductions and page placement.
+`src/data/leadership.ts` owns the following structured domains. The Leadership and Software & Technology guides own their introductions and page placement.
 
 - Organizational shifts: `ORG_SHIFTS`; the complete model is anchored at `six-organizational-shifts`.
 - Adoption roadmap: `ADOPTION_PHASES`; phase IDs are the public anchors.
 - KPI Dashboard and success formula: `KPI_CATEGORIES` and `KPI_SUCCESS_FORMULA`; category IDs are the public anchors.
 - Failure modes: `FAILURE_MODES`; failure-mode IDs are the public anchors.
 
-The leadership-role definitions and Decision Rights Matrix remain canonical narrative in `src/content/docs/leadership.mdx`. They describe operating authority. They do not replace the role-transformation and hiring guides.
+The Leadership Guide explains decision ownership and approvals. `src/content/docs/software-technology.mdx` owns the nine specialist responsibilities and examples of assigning authority on a software team. These examples do not replace the role-transformation and hiring guides.
 
 ## Role Transformations
 

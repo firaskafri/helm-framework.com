@@ -6,7 +6,7 @@
   "license": "MIT",
   "author": "Firas Kafri <firas.alkafri@gmail.com>",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.23.4"
   },
   "scripts": {
     "dev": "astro dev",

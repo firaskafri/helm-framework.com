@@ -1,0 +1,80 @@
+---
+import {
+  COMPOSITION_PATTERNS,
+  MATURITY_LEVELS,
+  TASK_MATRIX,
+} from '../data/practitioners';
+import {
+  ADOPTION_PHASES,
+  FAILURE_MODES,
+  KPI_CATEGORIES,
+  ORG_SHIFTS,
+} from '../data/leadership';
+
+interface Props {
+  guide: 'practitioners' | 'leadership';
+}
+
+// Preserve bookmarks to the specialist examples. Only the requested link is shown.
+const moved =
+  Astro.props.guide === 'practitioners'
+    ? [
+        ...COMPOSITION_PATTERNS,
+        ...TASK_MATRIX,
+        ...[
+          'operating-loop',
+          'task-matrix',
+          'guardrail-stack',
+          'pattern-selector',
+          'maturity-stepper',
+        ].map((id) => ({ id })),
+      ]
+    : [
+        ...ORG_SHIFTS,
+        ...ADOPTION_PHASES,
+        ...KPI_CATEGORIES,
+        ...FAILURE_MODES,
+        ...[
+          'ai-architect',
+          'ai-reliability-engineer',
+          'evaluation-lead',
+          'product-engineer',
+          'platform-engineer',
+          'engineering-manager',
+          'product-manager',
+          'product-designer',
+          'qa-engineer',
+          'six-organizational-shifts',
+          'adoption-timeline',
+          'kd-interactive',
+          'failure-diagnostics',
+        ].map((id) => ({ id })),
+        { id: 'maturity-stepper-compact', destination: 'maturity-model' },
+      ];
+const sections = [...moved, ...MATURITY_LEVELS];
+---
+
+<nav class="moved-sections" aria-label="Section in Software & Technology">
+  {sections.map((section) => (
+    <a
+      id={section.id}
+      href={`/software-technology#${'destination' in section ? section.destination : section.id}`}
+    >
+      Read this example in Software &amp; Technology →
+    </a>
+  ))}
+</nav>
+
+<style>
+  .moved-sections:not(:has(:target)),
+  .moved-sections a:not(:target) {
+    display: none;
+  }
+  .moved-sections a:target {
+    display: block;
+    padding: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    scroll-margin-top: 6rem;
+  }
+</style>

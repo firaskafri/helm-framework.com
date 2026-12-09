@@ -16,6 +16,8 @@ export const SITE_DESCRIPTION =
   'HELM helps teams decide how people and AI agents work together: who does the work, who makes decisions, and who remains responsible.';
 /** Editorial date for site/reference pages; never derived from build time. */
 export const SITE_UPDATED_AT = '2026-11-18';
+export const ROLE_INDEX_UPDATED_AT = '2026-12-09';
+export const SHARED_SKILLS_UPDATED_AT = '2026-12-09';
 export const REFERENCE_LINKS = [
   { href: '/updates', label: 'Updates' },
   { href: '/evidence', label: 'Further reading' },

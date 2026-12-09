@@ -8,6 +8,7 @@ test('every guide and role receives explicit evidence coverage', () => {
     '/foundation',
     '/practitioners',
     '/leadership',
+    '/software-technology',
     '/roles',
     '/roles/staff-engineer',
   ])

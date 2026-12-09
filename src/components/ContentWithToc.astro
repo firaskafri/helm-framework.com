@@ -25,7 +25,7 @@ const { headings } = Astro.props;
   </article>
 
   <aside class="hidden lg:block w-64 flex-shrink-0">
-    <div class="sticky top-24">
+    <div class="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto">
       <TableOfContents headings={headings} />
     </div>
   </aside>

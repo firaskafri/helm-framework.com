@@ -7,7 +7,7 @@ order: 2
 publicationStatus: 'published'
 frameworkVersion: '1.0.1'
 createdAt: '2026-04-01'
-lastModified: '2026-09-17'
+lastModified: '2026-12-09'
 evidenceReferences: []
 category: 'engineering'
 evolved_from: ['Staff Engineer', 'Principal Engineer', 'Solutions Architect']
@@ -61,7 +61,7 @@ day_in_life: |
 
   Later, an implementation review reveals that customer data crosses a service boundary it should not cross. You agree a correction and record the decision so future tasks include the same constraint.
 helm_connection: |
-  The [AI Architect](/leadership#ai-architect) responsibilities cover technical direction. Use the [Decision Rights Matrix](/leadership#decision-rights-matrix) to agree who decides, the [Guardrail Stack](/practitioners#the-guardrail-stack) to review controls, and the [Composition Patterns](/practitioners#composition-patterns) to compare implementation options.
+  The [AI Architect](/software-technology#ai-architect) responsibilities cover technical direction. Use the [Decision Rights Matrix](/software-technology#decision-rights-matrix) to agree who decides, the [Guardrail Stack](/software-technology#the-guardrail-stack) to review controls, and the [Composition Patterns](/software-technology#composition-patterns) to compare implementation options.
 
   [Principle 5: Structure Over Tooling](/foundation#principle-5-structure-over-tooling) asks the team to keep responsibilities clear as its tools change.
 ---
